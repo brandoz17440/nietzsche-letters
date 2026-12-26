@@ -21,6 +21,10 @@ Claude, Anthropic’s AI model, translated the letters from the German. These ar
 
 To correct a translation, edit `data/en-<year>.json`. Each letter is a list of paragraphs, `[style, text]`, under its edition number.
 
+## The mountains
+
+Every summit is a year, and its height is the number of letters he wrote. The summit of 1881 follows the outline of Piz da la Margna from the shore of Lake Silvaplana. A lake shows below the trees in the summers he dated letters from Sils-Maria: 1881, then 1883 to 1888. Something else waits on the summit of 1883.
+
 ## Files
 
 | Path | Holds |
