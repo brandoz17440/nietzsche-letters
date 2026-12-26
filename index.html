@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nietzsche’s letters</title>
+<meta name="description" content="A reading app for the complete letters of Friedrich Nietzsche, 1850 to 1889, in German with English alongside. A lone walker looks over a sea of fog at 38 painted summits, one per year; readers travel by year, place, correspondent or full-text search, bookmark and annotate letters, and keep quotations in a commonplace book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#22304a">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"></head>
+<body class="v-years">
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="rise" aria-hidden="true" hidden></canvas>
+<header id="top">
+ <a class="brand" href="#years">Nietzsche’s letters</a>
+ <nav aria-label="Main"><a href="#years" data-v="years">Years</a><a href="#places" data-v="places">Places</a><a href="#people" data-v="people">People</a><a href="#letters" data-v="letters">Letters</a><a href="#gleanings" data-v="gleanings">Gleanings</a></nav>
+ <div class="tools"><button id="bSettings" type="button">Settings</button><button id="bSources" type="button">Sources</button></div>
+</header>
+
+<section id="years" class="view">
+ <div id="hero"><h1>The letters of Friedrich Nietzsche</h1><p id="heroLine">Every surviving letter, card and draft in the critical edition, 1850 to 1889. Each summit is a year, and its height is the number of letters he wrote.</p></div>
+ <div id="peaks"></div>
+ <div id="now" aria-live="polite"><div id="nowYear">1881</div><div id="nowText"></div><button id="openYear" class="solid" type="button">Open 1881</button></div>
+ <div id="beyond" aria-live="polite" hidden></div>
+ <div id="track"><button id="yPrev" type="button" aria-label="Previous year">‹</button><div id="trackBox"><div id="bars" aria-hidden="true"></div><input id="yRange" type="range" min="0" max="37" value="0" aria-label="Year"></div><button id="yNext" type="button" aria-label="Next year">›</button></div>
+</section>
+
+<main id="sheet" class="view" hidden tabindex="-1"><div id="sheetHero"></div><div id="sheetBody"></div></main>
+<article id="reader" hidden aria-label="Letter"></article>
+<button id="keep" class="solid" type="button" hidden>Keep this passage</button>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="scene.js"></script><script src="context.js"></script><script src="ascent.js"></script><script src="beyond.js"></script><script src="wind.js"></script><script src="piano.js"></script><script src="app.js"></script>
+</body></html>

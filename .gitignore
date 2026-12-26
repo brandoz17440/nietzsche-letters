@@ -1,0 +1,5 @@
+# never publish these
+*backup*.json
+*.key
+*unlock*
+*key*.txt
