@@ -274,12 +274,19 @@ async function openLetter(r){cur=r;let peek=false,trOk=false;const box=$('#reade
 function nearby(r){const q=R.filter(x=>x!==r&&!x.in&&x.y===r.y&&(!r.m||x.m===r.m)&&!x.mir);const f=el('span');if(!q.length){f.textContent='nothing else survives.';return f;}q.slice(0,4).forEach((x,i)=>f.append(i?', ':'',el('a',{href:'#l-'+slug(x.id)},x.who.map(nm).join(' and ')+(x.d?' ('+x.d+' '+MON[x.m]+')':''))));if(q.length>4)f.append(' and '+(q.length-4)+' more.');return f;}
 const cite=r=>r.third?`${r.who[0]}, letter to ${r.to}, ${dateLine(r)}. The Nietzsche Channel.`:`Friedrich Nietzsche, ${r.in?'letter from ':'letter to '}${r.who.join(' and ')}, ${dateLine(r)}. `+(r.mir?'The Nietzsche Channel.':`eKGWB/${r.id}. https://www.nietzschesource.org/eKGWB/${encodeURI(r.id)}`);
 let back='years';function closeLetter(){go(back);}
-function hideReader(){if(!cur)return;$('#note')?.blur();cur=null;$('#reader').hidden=true;$('#keep').hidden=true;document.body.classList.remove('reading');Scene.s.run=true;}
+function hideReader(){if(!cur)return;$('#note')?.blur();cur=null;$('#reader').hidden=true;$('#keep').hidden=true;held=null;document.body.classList.remove('reading');Scene.s.run=true;}
 
 /* keep a passage */
 function selInfo(){const s=getSelection();if(!cur||!s.rangeCount||s.isCollapsed)return null;const t=s.toString().trim();if(t.length<3)return null;const n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;const x=n.closest('.txt');if(!x||!$('#reader').contains(x))return null;const pane=x.closest('.pane');const lang=x.lang;const who=lang==='de'?'German':(pane.textContent.includes('Machine translation')?'machine translation by Claude':'trans. The Nietzsche Channel');return{t,who,rc:s.getRangeAt(0).getBoundingClientRect()};}
-let sT;document.addEventListener('selectionchange',()=>{clearTimeout(sT);sT=setTimeout(()=>{const i=selInfo(),k=$('#keep');if(!i){k.hidden=true;return;}k.hidden=false;const w=k.offsetWidth;k.style.left=Math.max(10,Math.min(innerWidth-w-10,i.rc.left+i.rc.width/2-w/2))+'px';k.style.top=Math.max(120,Math.min(innerHeight-60,i.rc.bottom+10))+'px';},180);});
-$('#keep').addEventListener('pointerdown',e=>e.preventDefault());$('#keep').onclick=async()=>{const i=selInfo();if(!i)return;const r=cur;const id=newId();$('#keep').hidden=true;getSelection().removeAllRanges();try{await Store.glean(id,{t:i.t,l:slug(r.id),from:whoLine(r)+', '+dateLine(r)+' ('+i.who+')',tag:'',note:'',at:Date.now()});toast('Kept in Gleanings','See it',()=>go('gleanings'));}catch(e){}};
+// phones drop the selection as soon as the button is tapped, so the passage is remembered while the button shows
+let sT,held=null,pressing=false;const touch=matchMedia('(pointer:coarse)');
+function offerKeep(){const k=$('#keep');if(pressing)return;const i=selInfo();if(!i){held=null;k.hidden=true;return;}held={...i,r:cur};k.hidden=false;if(touch.matches){k.style.left=k.style.top='';return;}const w=k.offsetWidth;k.style.left=Math.max(10,Math.min(innerWidth-w-10,i.rc.left+i.rc.width/2-w/2))+'px';k.style.top=Math.max(120,Math.min(innerHeight-60,i.rc.bottom+10))+'px';}
+document.addEventListener('selectionchange',()=>{clearTimeout(sT);sT=setTimeout(offerKeep,180);});
+async function keepHeld(){const i=held;held=null;pressing=false;$('#keep').hidden=true;if(!i)return;getSelection().removeAllRanges();try{await Store.glean(newId(),{t:i.t,l:slug(i.r.id),from:whoLine(i.r)+', '+dateLine(i.r)+' ('+i.who+')',tag:'',note:'',at:Date.now()});toast('Kept in Gleanings','See it',()=>go('gleanings'));}catch(e){}}
+{const k=$('#keep');k.addEventListener('pointerdown',e=>{pressing=true;e.preventDefault();});
+ // act on the touch itself; the click that follows can arrive late or not at all
+ k.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();const t=e.changedTouches[0],b=k.getBoundingClientRect();if(t.clientX>=b.left&&t.clientX<=b.right&&t.clientY>=b.top&&t.clientY<=b.bottom)keepHeld();else{pressing=false;offerKeep();}});
+ k.addEventListener('touchcancel',()=>{pressing=false;offerKeep();});k.onclick=keepHeld;addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&pressing)setTimeout(()=>{pressing=false;offerKeep();},0);});}
 const saveFile=(name,data,type)=>{const u=URL.createObjectURL(new Blob([data],{type}));const a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);};
 const newId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
