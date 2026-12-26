@@ -331,8 +331,13 @@ function paintView(h){Beyond.stop();const[v,...rest]=h.split('-'),arg=rest.join(
  sh.scrollTop=0;sh.style.animation='none';sh.offsetWidth;sh.style.animation='';
  ({y:()=>vYear(+arg),places:vPlaces,place:()=>vPlace(arg),people:vPeople,person:()=>vPerson(+arg),letters:vLetters,to:vToHim,forgeries:vForged,after:vAfter,gleanings:vGlean}[v]||(()=>go('years')))();sh.focus({preventScroll:true});}
 $('#sheet').addEventListener('scroll',e=>{const y=e.currentTarget.scrollTop;document.body.classList.toggle('scrolled',y>$('#sheetHero').offsetHeight-90);Scene.s.run=y<innerHeight*.7;},{passive:true});
-addEventListener('hashchange',()=>route());addEventListener('resize',()=>{Scene.size();Scene.s.dirty=true;});
+addEventListener('hashchange',()=>route());addEventListener('resize',()=>{if(!YEARS.length)return;try{Scene.size();}catch(e){}Scene.s.dirty=true;});
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey||$('#dlg').open)return;if(cur){if(e.key==='Escape')closeLetter();else if(e.key==='ArrowLeft')$('#reader')._step(-1);else if(e.key==='ArrowRight')$('#reader')._step(1);return;}if(Beyond.on&&view==='years'&&Beyond.key(e))return;if(e.key==='/'){e.preventDefault();go('letters');setTimeout(()=>$('#f-q')?.focus(),700);return;}if(view==='years'){if(e.key==='ArrowLeft'||e.key==='ArrowDown')setYear(yi-1,true);else if(e.key==='ArrowRight'||e.key==='ArrowUp')pastEdge();else if(e.key==='Home')setYear(0,true);else if(e.key==='End')setYear(YEARS.length-1,true);else if(e.key==='Enter'&&!e.target.closest('button,a'))go('y-'+YEARS[yi]);}else if(e.key==='Escape')go('years');});
+
+/* ---------- no page zoom ---------- */
+// Safari ignores the viewport setting, so refuse its pinch here. The map keeps its own zoom.
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
 
 /* ---------- start ---------- */
 async function start(){let idx;try{[idx,NAMES,PLACES]=await Promise.all([json('data/index.json'),json('data/names.json'),json('data/places.json')]);}catch(e){$('#heroLine').textContent='The letters did not load. Check your connection and reload the page.';return;}
