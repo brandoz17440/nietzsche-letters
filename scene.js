@@ -21,7 +21,7 @@ float pk(float x,float q,out float dx){dx=x-q*SP;float hh=H[int(q)];float w=.30+
  return hh*(t*t*.45+t*.55)+(rid(x*5.+q*3.)-.52)*.10*smoothstep(0.,.10,abs(dx))*(.3+hh*1.6)*smoothstep(0.,.25,t);}
 vec3 rock(vec3 base,vec3 lit,float dx,float dd,vec2 p,float snowy){
  float zig=(n1(dd*17.+p.x*2.5)-.5)*.11*smoothstep(0.,.08,dd)+(n1(dd*53.)-.5)*.03;
- float side=smoothstep(-.012,.014,(dx+zig*(.4+dd*2.5))*sign(SUN.x-.02));
+ float side=smoothstep(-.012,.014,(dx+zig*(.4+dd*2.5))*clamp((SUN.x-.02)*13.,-1.,1.));
  vec2 q=vec2(p.x*7.+dd*5.*clamp(dx*14.,-1.,1.),p.y*9.-dd*3.);
  float g=fb(q*1.7);float cr=abs(2.*fb3(q*3.3+4.)-1.);
  float l=side*(.42+.75*g)+.10*g;l*=.72+.5*smoothstep(.02,.4,cr);
@@ -46,7 +46,7 @@ void main(){
  for(int i=0;i<3;i++){float f=float(i);float par=.10+.13*f;float x=c.x*(1.+.10*(2.-f))+CX*par+f*17.;
   float hh=-.055-.030*f+(.15+.045*f)*pow(rid(x*(1.15+.28*f)+f*5.),1.55)+CY*(.06+.04*f);
   float dd=hh-c.y;float a=smoothstep(-px,px*1.5,dd);
-  if(a>0.){float g=fb3(vec2(x*8.+dd*9.,dd*17.+f));float s=smoothstep(.45,.62,g+.18*sign(SUN.x)*(rid((x+.02)*(1.15+.28*f)+f*5.)-rid((x-.02)*(1.15+.28*f)+f*5.))*6.);
+  if(a>0.){float g=fb3(vec2(x*8.+dd*9.,dd*17.+f));float s=smoothstep(.45,.62,g+.18*clamp(SUN.x*13.,-1.,1.)*(rid((x+.02)*(1.15+.28*f)+f*5.)-rid((x-.02)*(1.15+.28*f)+f*5.))*6.);
    vec3 r=mix(mix(RK,FG,.30),LT,s*.6);float far=.80-.17*f;r=mix(r,mix(S2,FG,.35),far);
    r=mix(r,mix(FG,S2,.25),smoothstep(.0,.17,dd+.05*fb3(vec2(x*4.-T*.02,c.y*8.))));col=mix(col,r,a);}}
  // the years
@@ -110,6 +110,9 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
 const KF=K.map(k=>[k[0],...k.slice(1,8).map(hex),...k.slice(8)]);
 function light(y){let i=0;while(i<KF.length-2&&y>KF[i+1][0])i++;const a=KF[i],b=KF[i+1];let t=Math.min(1,Math.max(0,(y-a[0])/(b[0]-a[0])));t=t*t*(3-2*t);
  return a.map((v,j)=>j===0?y:Array.isArray(v)?v.map((x,k)=>x+(b[j][k]-x)*t):v+(b[j]-v)*t);}
+// On a narrow screen the sun keeps to one side of the summit, clear of the year. Around 1883 it has to change sides, so
+// it climbs over the top as it goes, high at noon and then down to the left.
+function sunAt(L,a){if(a>=.8)return[L[8],L[9]];const q=Math.max(-1,Math.min(1,L[8]/.12));return[.33*q*(1.5-.5*q*q),Math.min(.14+.13*(1-q*q),L[9])];}
 // --- the walker -------------------------------------------------------------
 function walker(S=1400){const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.scale(S/1000,S/1000);
  const col=(l,f=0)=>`rgb(${l*255|0},${f*255|0},0)`;
@@ -174,7 +177,7 @@ const asp=()=>innerWidth/innerHeight;
 const fig=()=>{const a=asp();return a<.8?{s:.74,x:.17}:a<1.25?{s:.86,x:-.10}:{s:.92,x:-.24};};
 function draw(){if(!ok)return;const L=light(s.year);const a=asp(),f=fig();
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,s.t);gl.uniform1f(U.CX,s.x);gl.uniform1f(U.CY,s.cy);gl.uniform1f(U.Z,s.z);gl.uniform1f(U.V,s.wind);gl.uniform1f(U.VEIL,s.veil);gl.uniform1f(U.STAR,L[10]);gl.uniform1f(U.ASP,a);gl.uniform1f(U.FS,f.s);gl.uniform1f(U.FXO,f.x);
- gl.uniform2f(U.M,s.mx,s.my);gl.uniform2f(U.SUN,a<.8?Math.sign(L[8])*.33:L[8],a<.8?Math.min(.14,L[9]):L[9]);gl.uniform1f(U.UP,s.up);if(s.up&&s.prof){gl.uniform2f(U.MP,s.mp[0],s.mp[1]);gl.uniform1fv(U.PR,new Float32Array(s.prof));gl.uniform2f(U.SUN,s.sunAt[0]/a,s.sunAt[1]);}const H=new Float32Array(40);s.heights.forEach((v,i)=>H[i]=v);gl.uniform1fv(U.H,H);gl.uniform1f(U.N,s.heights.length);
+ gl.uniform2f(U.M,s.mx,s.my);const[sx,sy]=sunAt(L,a);gl.uniform2f(U.SUN,sx,sy);gl.uniform1f(U.UP,s.up);if(s.up&&s.prof){gl.uniform2f(U.MP,s.mp[0],s.mp[1]);gl.uniform1fv(U.PR,new Float32Array(s.prof));gl.uniform2f(U.SUN,s.sunAt[0]/a,s.sunAt[1]);}const H=new Float32Array(40);s.heights.forEach((v,i)=>H[i]=v);gl.uniform1fv(U.H,H);gl.uniform1f(U.N,s.heights.length);
  ['S0','S1','S2','FG','RK','LT','SC'].forEach((k,i)=>gl.uniform3fv(U[k],L[i+1]));gl.drawArrays(gl.TRIANGLES,0,3);}
 function yearAt(x){const n=s.years.length-1,q=Math.min(n,Math.max(0,x/SP)),i=Math.floor(q);return i>=n?s.years[n]+Math.max(0,x/SP-n):s.years[i]+(s.years[i+1]-s.years[i])*(q-i);}
 function step(dt){const e=(r)=>1-Math.exp(-dt*r);s.t+=dt*(s.quiet?.35:1);const px=s.x;s.x+=(s.tx-s.x)*e(3.1);s.vx=(s.x-px)/Math.max(dt,.001);s.wind+=(Math.max(-1.5,Math.min(1.5,s.vx))-s.wind)*e(4);
