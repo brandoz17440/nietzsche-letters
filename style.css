@@ -32,6 +32,11 @@ mark{background:light-dark(#c9d1ff,#3a4691);color:inherit;border-radius:2px}
 #top nav{display:flex;gap:4px;margin-inline:auto}#top nav a{padding:10px 14px;border-radius:3px;font-weight:500;position:relative}
 #top nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .35s}#top nav a:hover::after,#top nav a[aria-current]::after{transform:scaleX(1)}
 .tools{display:flex;align-items:center;gap:4px}
+/* iOS 26 blurs whatever sits behind the clock unless a solid strip is pinned to the top edge. It copies that strip's
+   colour. html.ios is set in app.js, which also keeps --edge in step with the sky. */
+#edge{display:none}
+.ios{--edge:#22314a}.ios #edge{display:block;position:fixed;z-index:29;top:0;left:0;width:100%;height:12px;pointer-events:none;background-color:var(--edge)}
+.ios body{background-color:var(--edge)}.ios body.scrolled,.ios body.reading{--edge:var(--paper)}
 body.scrolled #top,body.reading #top{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 /* years */
 #years{position:fixed;inset:0;touch-action:pan-y;cursor:grab;transition:opacity .45s}#years.drag{cursor:grabbing}#years.off{opacity:0;pointer-events:none}

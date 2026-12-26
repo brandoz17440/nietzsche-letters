@@ -189,4 +189,6 @@ function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.06,(now-la
 function start(){last=performance.now();raf=requestAnimationFrame(loop);}
 // screen position of a summit, for the labels
 function peak(i){const a=asp();const x=(i*SP-s.x-s.mx*.004)*s.z;const y=((-.215+s.cy*.12+s.heights[i]+s.my*.003+.04)*s.z-.04);return[(x/a+.5)*innerWidth,(.5-y)*innerHeight];}
-return{init,start,size,draw,step,peak,light,s,SP,yearAt,get ok(){return ok},walker};})();
+// the colour along the top edge, read straight after a frame is drawn
+function top(){if(!ok)return null;const q=new Uint8Array(4),c=[0,0,0];for(const f of[.2,.5,.8]){gl.readPixels(cv.width*f|0,cv.height-3,1,1,gl.RGBA,gl.UNSIGNED_BYTE,q);for(let i=0;i<3;i++)c[i]+=q[i]/3;}return c.some(v=>v>0)?c:null;}
+return{init,start,size,top,draw,step,peak,light,s,SP,yearAt,get ok(){return ok},walker};})();
