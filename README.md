@@ -23,9 +23,9 @@ To correct a translation, edit `data/en-<year>.json`. Each letter is a list of p
 
 ## The mountains
 
-Every summit is a year, and its height is the number of letters he wrote. The country follows the places in the letters: each summit is the summer of its year, and each valley is the winter between two. One stretch of water runs along the whole walk, as river, lake or sea, with the towns he lived in on the far bank. The hills stay low and wooded until 1877, when he turned to the Alps. The one exception to the calendar is 1889, where Turin stands under the summit because his letters stop in January.
+Every summit is a year, and its height is the number of letters he wrote. The country follows the places in the letters: each summit is the summer of its year, and each valley is the winter between two. He looks down on it from his crag, so nothing in the valley reaches the height of his eye. One stretch of water runs along the whole walk, as river, lake or sea, with the towns he lived in on the far bank. The hills stay low and wooded until 1877, when he turned to the Alps. The one exception to the calendar is 1889, where Turin stands under the summit because his letters stop in January.
 
-Towns, their positions and the lie of the land are in `TOWNS` and `LAND` in `scene.js`, and the drawings are in `shores()`. Some details come from the time: Naumburg's cathedral lacks its south-west tower, which was finished in 1884, and St. Moritz still has the church beside its leaning tower. The summit of 1881 follows the outline of Piz da la Margna, with the stone near Surlej on the shore.
+Towns, their positions and the lie of the land are in `TOWNS` and `LAND` in `scene.js`, and the towns are small models in `shores()`, laid out in plan and seen from thirty degrees above. Some details come from the time: Naumburg's cathedral lacks its south-west tower, which was finished in 1884, and St. Moritz still has the church beside its leaning tower. The summit of 1881 follows the outline of Piz da la Margna, with the stone near Surlej on the shore.
 
 Years in which a work of his appeared have a scene of their own, drawn in `works()` in `scene.js`. Tap one to read a line from the book. The lines are in `LINES` in `app.js`, from the old English translations on Project Gutenberg.
 
