@@ -51,7 +51,7 @@ function frame(dt){if(!on)return;const S=Scene.s;
  else if(!S.still)t+=dt;
  const Y=lay(),u0=cl((t-T.walk0)/(T.walk1-T.walk0)),e1=u0<.06?u0*u0/.12:u0>.94?.94-(1-u0)*(1-u0)/.12:u0-.03,pr=cl(e1/.94),u=mix(UA,UB,pr),st=ss(T.walk1-.25,T.stand,t);
  const cam=pr*pr*(3-2*pr),X=Y.x-Y.run*(1-cam),V=Y.y-.15*(1-cam);S.mp=[X-u,V-ground(u)];S.sunAt=[Y.x,Y.y-.055];S.tcy=-.9*cam;S.cy=S.tcy;S.prof=PR;
- paint(Y,u,X,V,st);const q=t<T.stand-.5?0:t<T.rise0+5.5?1:2,done=t>T.end;const key=q+(done?.5:0);if(key!==stage){const was=stage;stage=key;cb(q,done,was);}}
+ paint(Y,u,X,V,st);const q=t<T.rise0+1?0:1,done=t>T.end;const key=q+(done?.5:0);if(key!==stage){const was=stage;stage=key;cb(q,done,was);}}
 function paint(Y,u,X,V,st){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,1.6);if(w!==W||h!==H||k!==r){W=w;H=h;k=r;cv.width=w*r;cv.height=h*r;}
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,cv.width,cv.height);const vis=(1-cl(Scene.s.veil*1.15))**1.4;if(vis<=.004)return;const hh=h*k,sx=x=>w*k/2+x*hh,sy=y=>hh/2-y*hh,put=(c,x,y,b,al)=>{if(al<=.003)return;const z=b*1.7*hh;g.globalAlpha=cl(al)*vis;g.drawImage(c,sx(x)-z/2,sy(y)-b*1.42*hh,z,z);};
  g.imageSmoothingQuality='high';const time=Scene.s.t,R=cl((t-T.rise0)/(T.rise1-T.rise0)),e=R*R*(3-2*R),call=ss(T.stand,T.rise0+3,t),join=ss(T.rise1-3.4,T.end-.4,t),br=.5+.5*Math.sin(time*.8);
@@ -71,7 +71,7 @@ function paint(Y,u,X,V,st){const w=innerWidth,h=innerHeight,r=Math.min(devicePix
  // sparks drawn up the shaft
  if(t>T.rise0){const on_=ss(T.rise0,T.rise0+2,t);g.fillStyle='#fff4d8';for(let j=0;j<64;j++){const a=Math.sin(j*127.1)*43758.5453,f=a-Math.floor(a),d=Math.sin(j*311.7)*24634.63,m=d-Math.floor(d),z=(time*(.045+.05*f)+m)%1,y=mix(Y.y+.02,cy+.02,z),x=cx+(f-.5)*mix(.07,.24,z)+.010*Math.sin(time*.7+j);g.globalAlpha=vis*on_*Math.sin(Math.PI*z)*(.35+.6*m);g.beginPath();g.arc(sx(x),sy(y),hh*(.0009+.0016*f),0,7);g.fill();}}
  g.globalAlpha=1;}
-function start(f){cb=f;stage=-1;t=0;phase=0;on=true;if(!cv){cv=document.querySelector('#rise');g=cv.getContext('2d');}if(!Scene.ok){phase=2;cb(2,true,-1);return;}cv.hidden=false;const S=Scene.s;S.tveil=1.02;S.extra=frame;S.dirty=true;}
+function start(f){cb=f;stage=-1;t=0;phase=0;on=true;if(!cv){cv=document.querySelector('#rise');g=cv.getContext('2d');}if(!Scene.ok){phase=2;cb(1,true,-1);return;}cv.hidden=false;const S=Scene.s;S.tveil=1.02;S.extra=frame;S.dirty=true;}
 // the cut back to the ridge hides inside a bank of fog
 function stop(){if(!on)return;on=false;const S=Scene.s;S.extra=null;if(S.up&&!S.still)S.veil=1;S.up=0;S.dirty=true;if(cv){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);cv.hidden=true;}}
 return{start,stop,again(){const f=cb;stop();start(f);},seek(v){t=v;},PR,ground,T,get on(){return on},get t(){return t},get phase(){return phase},get mp(){return Scene.s.mp}};})();

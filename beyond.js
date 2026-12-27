@@ -14,6 +14,8 @@ const STEPS=[ // year, how high the fog stands, date line, text, letter it comes
 {y:1900,v:.10,d:'25 August, Weimar',t:'He dies around noon, aged 55. He has lived 4,251 days since Turin.'}];
 const SRC=[['Stanford Encyclopedia of Philosophy','https://plato.stanford.edu/entries/nietzsche-life-works/'],['Wikipedia, Friedrich Nietzsche (the clinics and the strokes)','https://en.wikipedia.org/wiki/Friedrich_Nietzsche'],['f-nietzsche.de, on the Naumburg tram','http://www.f-nietzsche.de/krank.htm'],['Weimarweb, on the archive and the villa','https://www.weimarweb.com/en/people/friedrich-nietzsche'],['Boston Symphony Orchestra, on the Strauss premiere','https://bso.org/works/strauss-also-sprach-zarathustra'],['Nietzsche Source, Schopenhauer als Erzieher','http://www.nietzschesource.org/texts/eKGWB/SE'],['nietzsche-poparts.ch, on his mother’s death','https://www.nietzsche-poparts.ch/en/posts/franzchen-heisst-sie-franzchen-heisst-sie']];
 let on=false,i=0,o=null;const box=()=>document.querySelector('#beyond');
+// the words drift in once. A style rule would play it again whenever the page is laid out afresh.
+const drift=n=>{if(!Scene.s.still)n.querySelector('.in')?.animate([{opacity:0,transform:'translateX(26px)'},{opacity:1,transform:'none'}],{duration:1100,easing:'cubic-bezier(.2,.7,.2,1)'});};
 
 /* ---------- the piano: original music, made up as it goes, thinner with every year ---------- */
 const Piano=(()=>{let ac=null,out=null,tm=0,bar=0,next=0,thin=0,live=false;const hz=m=>440*2**((m-69)/12);
@@ -31,23 +33,23 @@ const Piano=(()=>{let ac=null,out=null,tm=0,bar=0,next=0,thin=0,live=false;const
   play(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;if(!ac){ac=new A();out=room(ac);}ac.resume();out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(1.3,ac.currentTime,.1);live=true;next=ac.currentTime+.15;tick();return true;},
   stop(end){if(!live)return;live=false;clearTimeout(tm);if(end){const t=Math.max(next,ac.currentTime+.2);[45,57,64,69,73].forEach((m,k)=>note(ac,out,t+k*.22,m,.1,2.2));}else out.gain.setTargetAtTime(0,ac.currentTime,.35);}};})();
 
-// three lines from "Schopenhauer as Educator": for the climb, for the summit, for the ascent
-const SE=[['There is one single path in the world that no one can walk but you. Where does it lead? Do not ask. Walk it.',1],['In love alone the soul gains the desire to look out beyond itself, and to seek with all its strength a higher self that still lies hidden somewhere.',6],['Your true nature does not lie hidden deep within you, but immeasurably high above you.',1]];
+// two lines from "Schopenhauer as Educator": for the climb and for the ascent
+const SE=[['There is one single path in the world that no one can walk but you. Where does it lead? Do not ask. Walk it.',1],['Your true nature does not lie hidden deep within you, but immeasurably high above you.',1]];
 function finale(){const{el}=o,b=box(),S=Scene.s;b.classList.add('fin');Ascent.stop();S.tx=(o.last+12.4)*Scene.SP;
  const btn=(c,t,f)=>el('button',{class:c,type:'button',onclick:f},t),say=el('div'),bar=el('div',{class:'bar',style:'margin:0'},btn('plain','Return to the letters',leave));b.replaceChildren(say,bar);
- Ascent.start((q,done,was)=>{if(Math.floor(was)!==q||was<0)say.replaceChildren(el('div',{class:'in'},el('blockquote',{},'“'+SE[q][0]+'”'),el('p',{class:'tx'},'Schopenhauer as Educator, 1874, section '+SE[q][1]+'. Translated by Claude.')));
+ Ascent.start((q,done,was)=>{if(Math.floor(was)!==q||was<0)say.replaceChildren(el('div',{class:'in'},el('blockquote',{},'“'+SE[q][0]+'”'),el('p',{class:'tx'},'Schopenhauer as Educator, 1874, section\u00a0'+SE[q][1]+'.')));if(Math.floor(was)!==q||was<0)drift(say);
   if(done&&bar.children.length<2){bar.append(btn('plain','Watch again',finale));b.append(el('details',{},el('summary',{},'Sources'),el('p',{},'Peter Gast to Carl Fuchs, 1 February 1890 and 5 February 1891.'),...SRC.map(([t,h])=>el('p',{},el('a',{href:h},t)))));}});
  bar.querySelector('button').focus({preventScroll:true});}
 function paint(){if(i>STEPS.length)return finale();Ascent.stop();box().classList.remove('fin');const{el,go,has}=o,b=box(),s=STEPS[i],S=Scene.s,end=i===STEPS.length;const y=end?1900:s.y;
  S.tx=(o.last+y-1889+(end?.10:0)+.12)*Scene.SP;S.tveil=end?0:s.v;S.tcy=innerWidth/innerHeight<.8?-1.7:0;S.dirty=true;Piano.year(y);if(y===1900&&Piano.live)Piano.stop(true);
  const btn=(c,t,f)=>el('button',{class:c,type:'button',onclick:f},t);const bar=el('div',{class:'bar',style:'margin:0'});
- if(end){b.replaceChildren(el('div',{class:'in'},el('blockquote',{},'“All the world already thinks us drowned, but there we are, coming up again and again.”'),el('p',{class:'tx'},'To Paul Rée, from Sils-Maria, 8 July 1881. Translated by Claude.')),bar);
+ if(end){b.replaceChildren(el('div',{class:'in'},el('blockquote',{},'“All the world already thinks us drowned, but there we are, coming up again and again.”'),el('p',{class:'tx'},'To Paul Rée, from Sils-Maria, 8 July 1881.')),bar);
   bar.append(btn('solid','Climb with him',()=>move(1)),btn('plain','Read that letter',()=>go('l-BVN-1881-124')));}
  else{b.replaceChildren(el('div',{class:'in'},el('div',{class:'yr'},String(s.y)),el('p',{class:'dy'},s.d),el('p',{class:'tx'},s.t)),bar);bar.append(btn('solid','Go on',()=>move(1)));
   if(s.play){const pb=btn('plain',Piano.live?'Quiet':'Let him play',()=>{if(Piano.live)Piano.stop();else if(!Piano.play())pb.hidden=true;pb.textContent=Piano.live?'Quiet':'Let him play';cr.hidden=!Piano.live;});const cr=el('p',{style:'margin:10px 0 0;font-size:14px',hidden:!Piano.live},'The app makes this music up as it plays. It is not a piece by Nietzsche.');bar.append(pb);b.append(cr);}
   else if(Piano.live)bar.append(btn('plain','Quiet',e=>{Piano.stop();e.currentTarget.remove();}));
   if(s.l&&has(s.l))bar.append(btn('plain','Read Gast’s letter',()=>go('l-'+s.l.replace(/[^\w-]/g,'-'))));if(i===0)bar.append(btn('plain','Turn back',leave));}
- bar.querySelector('.solid').focus({preventScroll:true});}
+ drift(b);bar.querySelector('.solid').focus({preventScroll:true});}
 function move(d){const was=i;i=Math.max(0,Math.min(STEPS.length+1,i+d));if(i!==was)paint();}
 function start(opt){o=opt;on=true;i=0;document.body.classList.add('beyond');box().hidden=false;paint();}
 function stop(){if(!on)return;on=false;Piano.stop();Ascent.stop();document.body.classList.remove('beyond');box().hidden=true;box().classList.remove('fin');box().replaceChildren();Scene.s.tveil=Scene.s.tcy=0;Scene.s.dirty=true;}
