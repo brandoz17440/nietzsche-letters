@@ -1,0 +1,13 @@
+/* Only in the iPhone app: the page runs under the clock and the home bar, so everything pinned to an edge steps in. */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html.app{-webkit-text-size-adjust:100%}.app body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.app :is(.txt,.txt *,.q blockquote,input,textarea,#verse *){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.app #edge{display:none!important}.app button{touch-action:manipulation}
+.app #sky{height:100vh}
+.app #top{padding-top:calc(6px + var(--st))}
+.app #reader{padding-top:calc(56px + var(--st))}
+.app #sheetHero{padding-top:calc(96px + var(--st))}
+@media(max-width:860px){
+ .app #hero{top:calc(58px + var(--st))}.app #verse{top:calc(56px + var(--st))}
+ .app #now{bottom:calc(136px + var(--sb)*.7)}.app #beyond{bottom:calc(84px + var(--sb)*.7)}.app #track{bottom:calc(66px + var(--sb)*.7)}.app #toast{bottom:calc(76px + var(--sb)*.7)}
+ .app #top nav{padding-bottom:calc(4px + var(--sb)*.7)}
+ .app #sheetBody{padding-bottom:calc(120px + var(--sb))}.app .under{padding-bottom:calc(90px + var(--sb))}}

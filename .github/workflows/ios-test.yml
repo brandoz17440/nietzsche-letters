@@ -1,0 +1,26 @@
+# Builds the iPhone app, runs it on a simulated iPhone and keeps screenshots of it.
+name: iPhone app, test
+on:
+  push: { branches: [ios] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: ios-test, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd ios && python3 make_web.py && xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          cd ios && xcodebuild -project NietzschesLetters.xcodeproj -scheme Letters -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd ARCHS=arm64 build | tee build/build.log | grep -E "error|warning: |BUILD" || true
+          grep -q "BUILD SUCCEEDED" build/build.log
+      - name: Run it
+        run: bash ios/ci/shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: ios/build/shots, if-no-files-found: ignore }

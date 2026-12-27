@@ -3,3 +3,7 @@
 *.key
 *unlock*
 *key*.txt
+
+# made by ios/make_web.py and XcodeGen
+ios/build/
+ios/*.xcodeproj/
