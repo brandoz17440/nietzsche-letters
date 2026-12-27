@@ -3,7 +3,7 @@ name: iPhone app, test
 on:
   push: { branches: [ios] }
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }   # only to save the screenshots on the ios-shots branch
 concurrency: { group: ios-test, cancel-in-progress: true }
 jobs:
   test:
@@ -21,6 +21,14 @@ jobs:
           grep -q "BUILD SUCCEEDED" build/build.log
       - name: Run it
         run: bash ios/ci/shots.sh
-      - uses: actions/upload-artifact@v4
+      - name: Archive the App Store build, unsigned
         if: always()
-        with: { name: shots, path: ios/build/shots, if-no-files-found: ignore }
+        run: |
+          cd ios && xcodebuild -project NietzschesLetters.xcodeproj -scheme Letters -configuration Release -destination 'generic/platform=iOS' -archivePath build/Letters.xcarchive CODE_SIGNING_ALLOWED=NO archive > build/archive.log; grep -E "error|ARCHIVE" build/archive.log
+          A=build/Letters.xcarchive/Products/Applications/Letters.app; du -sh $A; ls $A $A/PlugIns; ! find $A | grep -i channel; ! grep -rl "Vault" $A/web
+      - name: Save the screenshots
+        if: always()
+        run: |
+          cp ios/build/archive.log ios/build/build.log ios/build/shots/ 2>/dev/null || true
+          cd ios/build/shots && git init -q -b ios-shots . && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Screenshots from ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-shots

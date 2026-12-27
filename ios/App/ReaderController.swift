@@ -106,6 +106,10 @@ final class ReaderController: UIViewController, WKNavigationDelegate, WKUIDelega
         }
     }
 
+    #if DEBUG
+    func test(_ code: String) { web.evaluateJavaScript(code) { r, e in NSLog("letters test: %@ %@", String(describing: r), String(describing: e)) } }
+    #endif
+
     private func share(_ items: [Any]) {
         let s = UIActivityViewController(activityItems: items, applicationActivities: nil)
         s.popoverPresentationController?.sourceView = view

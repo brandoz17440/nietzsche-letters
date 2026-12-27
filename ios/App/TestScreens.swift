@@ -3,11 +3,12 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-/// Test builds only. `-go <hash>` opens a page of the app; `-widgets` draws the widgets full size.
+/// Test builds only. `-go <hash>` opens a page of the app, `-js <code>` runs a script in it, `-widgets` draws the widgets full size.
 enum TestScreens {
     static func root(_ reader: ReaderController) -> UIViewController? {
         let d = UserDefaults.standard
         if let h = d.string(forKey: "go") { reader.go(h) }
+        if let c = d.string(forKey: "js") { DispatchQueue.main.asyncAfter(deadline: .now() + 9) { reader.test(c) } }
         guard ProcessInfo.processInfo.arguments.contains("-widgets") else { return nil }
         return UIHostingController(rootView: Sheet())
     }
