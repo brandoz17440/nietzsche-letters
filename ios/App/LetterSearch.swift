@@ -16,7 +16,8 @@ enum LetterSearch {
         hold = UIApplication.shared.beginBackgroundTask { UIApplication.shared.endBackgroundTask(hold); hold = .invalid }
         DispatchQueue.global(qos: .utility).async {
             guard let u = Bundle.main.url(forResource: "search", withExtension: "json"), let d = try? Data(contentsOf: u),
-                  let rows = try? JSONDecoder().decode([[String]].self, from: d) else { return }
+                  let rows = try? JSONDecoder().decode([[String]].self, from: d) else { NSLog("letters search: the list did not load"); return }
+            NSLog("letters search: starting at %d of %d", store.integer(forKey: "searchDone"), rows.count)
             next(rows, from: store.integer(forKey: "searchDone")) {
                 DispatchQueue.main.async { if hold != .invalid { UIApplication.shared.endBackgroundTask(hold); hold = .invalid } }
             }
@@ -36,7 +37,7 @@ enum LetterSearch {
         CSSearchableIndex.default().indexSearchableItems(items) { error in
             if let error { NSLog("letters search: stopped at %d, %@", start, error.localizedDescription); return done() }
             UserDefaults.standard.set(end, forKey: "searchDone")
-            if end == rows.count { NSLog("letters search: %d letters ready", end) }
+            if end == rows.count || start == 0 { NSLog("letters search: %d letters in the index", end) }
             next(rows, from: end, done: done)
         }
     }

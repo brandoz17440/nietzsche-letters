@@ -30,5 +30,8 @@ jobs:
         if: always()
         run: |
           cp ios/build/archive.log ios/build/build.log ios/build/shots/ 2>/dev/null || true
-          cd ios/build/shots && git init -q -b ios-shots . && git add -A && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Screenshots from ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-shots
+          cd ios/build/shots
+          for f in [a-z]*.png; do sips -s format jpeg -s formatOptions 82 "$f" --out "${f%.png}.jpg" >/dev/null && rm "$f"; done
+          git init -q -b ios-shots . && git config http.postBuffer 157286400 && git config http.version HTTP/1.1 && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Screenshots from ${GITHUB_SHA::7}"
+          for n in 1 2 3 4 5; do git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-shots && exit 0; sleep 10; done; exit 1

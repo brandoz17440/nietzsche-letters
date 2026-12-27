@@ -40,6 +40,7 @@ shot dark-widgets 10 -widgets
 D=$(xcrun simctl get_app_container "$DEV" $ID data); find "$D" -name saved.json -exec cat {} \; > build/shots/saved.txt
 xcrun simctl terminate "$DEV" $ID; rm -rf "$D/Library/WebKit"
 shot storage-lost 18 -go l-BVN-1881-124
-xcrun simctl spawn "$DEV" log show --last 60m --style compact --predicate 'process == "Letters" AND (eventMessage CONTAINS "letters test" OR eventMessage CONTAINS "letters search" OR messageType == fault)' 2>/dev/null | cut -c1-500 | head -80 > build/shots/log.txt
+xcrun simctl spawn "$DEV" log show --last 60m --style compact --predicate 'process == "Letters" AND (eventMessage CONTAINS "letters test" OR eventMessage CONTAINS "letters search")' 2>/dev/null | cut -c1-500 | head -80 > build/shots/log.txt
+xcrun simctl spawn "$DEV" log show --last 60m --style compact --predicate 'subsystem == "com.apple.corespotlight" AND process == "Letters"' 2>/dev/null | cut -c1-300 | head -30 >> build/shots/log.txt
 ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i letters >> build/shots/log.txt
 cat build/shots/log.txt; exit 0
