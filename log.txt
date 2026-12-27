@@ -1,0 +1,56 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-27 16:10:37.026 Df Letters[4564:4bcc] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:13:28.872 Df Letters[6595:7618] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:13:35.623 Df Letters[6595:75b0] (Foundation) letters test: Optional({"w":440,"h":956,"top":"68px","gl":true,"anim":"ios app","ls":[],"secure":true}) nil
+2026-12-27 16:13:56.567 Df Letters[8587:8114] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:14:05.221 Df Letters[8587:80af] (Foundation) letters test: nil nil
+2026-12-27 16:14:28.114 Df Letters[9951:8eaa] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:14:36.321 Df Letters[9951:8e99] (Foundation) letters test: Optional(5) nil
+2026-12-27 16:15:02.111 Df Letters[10975:9954] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:15:24.132 Df Letters[11639:a548] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:15:43.105 Df Letters[12679:aba0] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:16:05.161 Df Letters[13157:b47d] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:16:49.573 Df Letters[14007:c972] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:17:06.518 Df Letters[16196:d042] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:17:15.355 Df Letters[16196:d030] (Foundation) letters test: nil nil
+2026-12-27 16:17:35.528 Df Letters[16911:d85d] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:17:44.612 Df Letters[16911:d830] (Foundation) letters test: nil nil
+2026-12-27 16:18:14.976 Df Letters[18482:e7f1] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:18:23.640 Df Letters[18482:e7b2] (Foundation) letters test: nil nil
+2026-12-27 16:18:40.602 Df Letters[19326:f04e] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:18:49.777 Df Letters[19326:f031] (Foundation) letters test: nil nil
+2026-12-27 16:19:13.611 Df Letters[19937:f7c5] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:19:22.767 Df Letters[19937:f78d] (Foundation) letters test: nil nil
+2026-12-27 16:19:40.317 Df Letters[21087:1030f] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:19:49.243 Df Letters[21087:102c3] (Foundation) letters test: Optional({"nl.marks":"{\134"BVN-1881-124\134":{\134"at\134":1798388363129,\134"b\134":true}}"}) nil
+2026-12-27 16:20:00.220 Df Letters[21727:10988] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:20:22.468 Df Letters[22591:11209] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:20:45.318 Df Letters[23733:11cff] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:21:00.409 Df Letters[24411:12409] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:21:16.144 Df Letters[25108:12adb] (Foundation) letters search: starting at 0 of 3092
+2026-12-27 16:21:25.089 Df Letters[25108:12adc] (Foundation) letters search: 300 letters in the index
+2026-12-27 16:21:29.851 Df Letters[25805:13189] (Foundation) letters search: starting at 300 of 3092
+Timestamp               Ty Process[PID:TID]
+2026-12-27 16:10:37.388 Df Letters[4564:4bd2] [com.apple.corespotlight:default] [GMS] availability notification token 452
+2026-12-27 16:13:29.100 Df Letters[6595:7615] [com.apple.corespotlight:default] [GMS] availability notification token 452
+2026-12-27 16:13:56.883 Df Letters[8587:8110] [com.apple.corespotlight:default] [GMS] availability notification token 448
+2026-12-27 16:14:28.319 Df Letters[9951:8eaa] [com.apple.corespotlight:default] [GMS] availability notification token 452
+2026-12-27 16:15:02.358 Df Letters[10975:9952] [com.apple.corespotlight:default] [GMS] availability notification token 452
+2026-12-27 16:15:24.410 Df Letters[11639:a54f] [com.apple.corespotlight:default] [GMS] availability notification token 448
+2026-12-27 16:15:43.350 Df Letters[12679:aba0] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:16:05.187 Df Letters[13157:b47c] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:16:49.612 Df Letters[14007:c974] [com.apple.corespotlight:default] [GMS] availability notification token 448
+2026-12-27 16:17:06.667 Df Letters[16196:d049] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:17:35.926 Df Letters[16911:d85b] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:18:15.088 Df Letters[18482:e7e9] [com.apple.corespotlight:default] [GMS] availability notification token 448
+2026-12-27 16:18:40.695 Df Letters[19326:f05c] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:19:13.919 Df Letters[19937:f7c5] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:19:40.589 Df Letters[21087:10315] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:20:00.301 Df Letters[21727:10988] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:20:22.840 Df Letters[22591:11207] [com.apple.corespotlight:default] [GMS] availability notification token 442
+2026-12-27 16:20:45.385 Df Letters[23733:11d00] [com.apple.corespotlight:default] [GMS] availability notification token 121
+2026-12-27 16:21:00.736 Df Letters[24411:12409] [com.apple.corespotlight:default] [GMS] availability notification token 443
+2026-12-27 16:21:16.178 Df Letters[25108:12adb] [com.apple.corespotlight:default] [GMS] availability notification token 121
+2026-12-27 16:21:30.150 Df Letters[25805:1318a] [com.apple.corespotlight:default] [GMS] availability notification token 443
+2026-12-27 16:21:45.983 Df Letters[25805:13186] [com.apple.corespotlight:default] [GMS] received gms availability notification
+2026-12-27 16:21:46.226 Df Letters[25805:13189] [com.apple.corespotlight:default] [GMS] received gms availability notification
