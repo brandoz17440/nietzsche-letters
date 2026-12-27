@@ -8,7 +8,7 @@ precision highp float;out vec4 o;
 uniform vec2 R;uniform float T,CX,CY,Z,V,VEIL,STAR,ASP,FS,FXO;uniform vec2 M,SUN;uniform float H[40];uniform float N;
 uniform float UP;uniform vec2 MP;uniform float PR[72];
 uniform vec3 S0,S1,S2,FG,RK,LT,SC;uniform sampler2D W;
-uniform float QM,WET,FAR,FYO;uniform sampler2D TW;uniform highp sampler2D GEO;
+uniform float QM,WET,FAR,FYO,SPI;uniform sampler2D TW;uniform highp sampler2D GEO;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
@@ -139,6 +139,13 @@ void main(){
   if(i<2){float rx=x*.9+f*31.;float hr=(rid(rx*.8+4.)-.72)*.58-.215-.09*f+CY*.17;float dr=hr-c.y;float ar=smoothstep(-px,px*1.5,dr);
    if(ar>0.){float g=fb(vec2(rx*13.+dr*11.,dr*23.));float s=smoothstep(.40,.62,g+(n1(rx*9.)-.5)*.3);vec3 r=mix(RK*.92,LT,s*.42);
     r=mix(r,FG,.16-.07*f);r=mix(r,FG,smoothstep(.015,.15,dr+.12*(fb3(vec2(x*5.-t*2.,c.y*9.))-.45)));col=mix(col,r,ar);}}}
+ // at the last summit something of him drifts on to the right, where the walk continues
+ if(SPI>.004&&UP<.5){vec2 q=vec2((p.x-FXO*ASP)/FS+.5,(p.y+.5-FYO+CY*.10)/FS)-vec2(.535,.565);float u=q.x;
+  if(u>-.03&&u<1.25&&abs(q.y-.06)<.42){float g=0.;for(int i=0;i<5;i++){float f=float(i),sp=.10+.018*f;
+    float y=(f-2.)*.030+u*(.10+.050*(f-2.))+u*.16*(n1(u*3.2-T*sp*3.2+f*17.)-.5)+.030*smoothstep(0.,.25,u)*sin(u*9.-T*.75+f*2.1);
+    float w=.0045+.020*u,d=(q.y-y)/w,run=smoothstep(.30,.72,n1(u*5.5-T*.62+f*9.3));g+=exp(-d*d)*run*(.55+.45*n1(u*23.-T*1.5+f*5.));
+    g+=.22*exp(-d*d*.09)*run;}
+   g*=smoothstep(-.03,.05,u)*(1.-smoothstep(.40,1.20,u))*SPI;col+=vec3(1.,.90,.72)*min(g,1.4)*.62;}}
  // the walker on his crag
  if(UP<.5){float s=FS;vec2 q=vec2((p.x-FXO*ASP-V*.02)/s+.5,(p.y+.5-FYO+.012*(1.-VEIL)+CY*.10-(Z-1.)*-.02)/s);
   float lift=smoothstep(.46,.72,q.y);
@@ -373,7 +380,7 @@ function init(canvas,years,heights){cv=canvas;s.years=years;s.heights=heights.ma
  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x;};
  try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));}catch(e){console.warn('scene',e.message);return false;}
  gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
- 'R T CX CY Z V VEIL STAR ASP FS FXO M SUN H N UP MP PR S0 S1 S2 FG RK LT SC W QM WET FAR FYO TW GEO'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ 'R T CX CY Z V VEIL STAR ASP FS FXO M SUN H N UP MP PR S0 S1 S2 FG RK LT SC W QM WET FAR FYO SPI TW GEO'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);[walker].forEach(art=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art());gl.generateMipmap(gl.TEXTURE_2D);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);});gl.uniform1i(U.W,0);
  const tex=(u,f)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());f();[['MIN_FILTER',u===2?gl.LINEAR_MIPMAP_LINEAR:gl.NEAREST],['MAG_FILTER',u===2?gl.LINEAR:gl.NEAREST],['WRAP_S',gl.CLAMP_TO_EDGE],['WRAP_T',gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],v));};
@@ -386,7 +393,7 @@ const asp=()=>innerWidth/innerHeight;
 // size of the walker, where he stands, and how far his crag lifts him
 const fig=()=>{const a=asp();return a<.8?{s:.74,x:.17,y:.075}:a<1.25?{s:.86,x:-.10,y:.045}:{s:.92,x:-.24,y:0};};
 function draw(){if(!ok)return;const L=light(s.year);const a=asp(),f=fig();
- gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,s.t);gl.uniform1f(U.CX,s.x);gl.uniform1f(U.CY,s.cy);gl.uniform1f(U.Z,s.z);gl.uniform1f(U.V,s.wind);gl.uniform1f(U.VEIL,s.veil);gl.uniform1f(U.STAR,L[10]);gl.uniform1f(U.WET,s.up?0:1);gl.uniform1f(U.FAR,far(s.year));gl.uniform1f(U.ASP,a);gl.uniform1f(U.FS,f.s);gl.uniform1f(U.FXO,f.x);gl.uniform1f(U.FYO,f.y);
+ gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,s.t);gl.uniform1f(U.CX,s.x);gl.uniform1f(U.CY,s.cy);gl.uniform1f(U.Z,s.z);gl.uniform1f(U.V,s.wind);gl.uniform1f(U.VEIL,s.veil);gl.uniform1f(U.STAR,L[10]);gl.uniform1f(U.WET,s.up?0:1);gl.uniform1f(U.FAR,far(s.year));{const n=s.x/SP-(s.years.length-1),e=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};gl.uniform1f(U.SPI,s.up?0:e((n+.45)/.4)*(1-e((n-.35)/.6))*(1+Math.max(0,Math.min(.2,n))*2.5));}gl.uniform1f(U.ASP,a);gl.uniform1f(U.FS,f.s);gl.uniform1f(U.FXO,f.x);gl.uniform1f(U.FYO,f.y);
  gl.uniform2f(U.M,s.mx,s.my);const[sx,sy]=sunAt(L,a);gl.uniform2f(U.SUN,sx,sy+.05);gl.uniform1f(U.UP,s.up);if(s.up&&s.prof){gl.uniform2f(U.MP,s.mp[0],s.mp[1]);gl.uniform1fv(U.PR,new Float32Array(s.prof));gl.uniform2f(U.SUN,s.sunAt[0]/a,s.sunAt[1]);}const H=new Float32Array(40);s.heights.forEach((v,i)=>H[i]=v);gl.uniform1fv(U.H,H);gl.uniform1f(U.N,s.heights.length);
  ['S0','S1','S2','FG','RK','LT','SC'].forEach((k,i)=>gl.uniform3fv(U[k],L[i+1]));gl.drawArrays(gl.TRIANGLES,0,3);}
 function yearAt(x){const n=s.years.length-1,q=Math.min(n,Math.max(0,x/SP)),i=Math.floor(q);return i>=n?s.years[n]+Math.max(0,x/SP-n):s.years[i]+(s.years[i+1]-s.years[i])*(q-i);}

@@ -95,7 +95,8 @@ function pastEdge(){if(yi<YEARS.length-1)return setYear(yi+1,true);if(!moved){mo
 const own=y=>YC[y]||[];
 function setYear(i,user){edge=0;i=Math.max(0,Math.min(YEARS.length-1,i));if(user&&!moved){moved=true;$('#hero').classList.add('gone');}yi=i;Scene.s.tx=i*Scene.SP;$('#yRange').value=i;const y=YEARS[i],rs=own(y);
  $('#nowYear').textContent=y;const pl=tally(rs,r=>placeName(r)).slice(0,3).map(x=>x[0]);const t=$('#nowText');t.replaceChildren(el('p',{},el('b',{},plural(rs.length,'letter')),y===1889?', in the last days before and after his collapse':y>1844?', '+(y===1850?'aged 5 and 6':'aged '+(y-1845)+' to '+(y-1844)):''));
- if(pl.length)t.append(el('p',{class:'small',style:'color:inherit'},'Mostly from '+(pl.length>1?pl.slice(0,-1).join(', ')+' and '+pl.at(-1):pl[0])));if(LIFE[y])t.append(el('p',{class:'more'},LIFE[y][0]));
+ if(pl.length)t.append(el('p',{class:'small',style:'color:inherit'},'Mostly from '+(pl.length>1?pl.slice(0,-1).join(', ')+' and '+pl.at(-1):pl[0])));if(BOOKS[y])t.append(el('p',{class:'book'},y===1885?'Printed privately: ':'Published: ',...BOOKS[y].flatMap((b,k)=>[k?' and ':'',el('i',{},b)])));
+ const more=(LIFE[y]?.[0]||'').replace(BOOKS[y]?/^(Publishes|Begins Thus|Finishes Thus)[^.]*\.\s*/:/^$/,'');if(more)t.append(el('p',{class:'more'},more));
  $('#openYear').textContent='Open '+y;$('#yRange').setAttribute('aria-valuetext',y+', '+plural(rs.length,'letter'));$$('#bars i').forEach((b,k)=>b.classList.toggle('on',k===i));$$('#peaks button:not(#him)').forEach((b,k)=>b.classList.toggle('on',k===i));}
 const lum=c=>{const f=c.map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2];};
 const css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(' ')+')';
@@ -104,32 +105,49 @@ let inkY=-1;function inks(){const y=Math.round(Scene.s.year*4)/4;if(y===inkY)ret
 const IOS=CSS.supports('-webkit-touch-callout','none');if(IOS)document.documentElement.classList.add('ios');
 let eT=0;function edgeColour(){const n=performance.now(),R=document.documentElement;if(!R.classList.contains('ios')||n-eT<500)return;eT=n;let c=Scene.top(12);if(!c||!Array.isArray(c[0]))return;if(view&&view!=='years')c=c.map(p=>p.map((v,i)=>v*.31+[13,26,53][i]*.69));
  const rgb=p=>'rgb('+p.map(Math.round).join(' ')+')',g='linear-gradient(90deg,'+c.map(rgb).join(',')+')';if(g===edgeColour.last)return;edgeColour.last=g;R.style.setProperty('--edge',rgb([0,1,2].map(i=>c.reduce((a,p)=>a+p[i],0)/c.length)));R.style.setProperty('--edge-sky',g);}
-// tap him in a year when a book of his appeared and he speaks a line from it; tap again for the next. In English versions old
-// enough to be free to print. [the line, where it stands]
-const Z='Thus Spake Zarathustra. Translated by Thomas Common.',M3='The Three Metamorphoses, '+Z;
+// the books by the year they appeared, named under the letters of that year
+const BOOKS={
+1872:["The Birth of Tragedy"],
+1873:["David Strauss, the Confessor and the Writer"],
+1874:["On the Uses and Disadvantages of History for Life", "Schopenhauer as Educator"],
+1876:["Richard Wagner in Bayreuth"],
+1878:["Human, All-Too-Human"],
+1879:["Mixed Opinions and Maxims"],
+1880:["The Wanderer and his Shadow"],
+1881:["Daybreak"],
+1882:["The Gay Science"],
+1883:["Thus Spoke Zarathustra, Parts I and II"],
+1884:["Thus Spoke Zarathustra, Part III"],
+1885:["Thus Spoke Zarathustra, Part IV"],
+1886:["Beyond Good and Evil"],
+1887:["On the Genealogy of Morals"],
+1888:["The Case of Wagner"],
+1889:["Twilight of the Idols"]};
+// tap him in one of those years and he speaks a line from the book; tap again for the next. The German follows the critical
+// edition on Nietzsche Source, and the English is new. [German, English, where it stands]
 const LINES={
-1872:[['… only as an æsthetic phenomenon is existence and the world eternally justified.','The Birth of Tragedy. Translated by W. A. Haussmann.']],
-1873:[['If we could but learn how many pipes the Philistine smokes daily …','David Strauss, the Confessor and the Writer. Translated by A. M. Ludovici.']],
-1874:[['Consider the herds that are feeding yonder: they know not the meaning of yesterday or to-day …','On the Use and Abuse of History. Translated by Adrian Collins.'],['No one can build thee the bridge, over which thou must cross the river of life, save thyself alone.','Schopenhauer as Educator, 1. Translated by Adrian Collins.']],
-1876:[['For an event to be great, two things must be united—the lofty sentiment of those who accomplish it, and the lofty sentiment of those who witness it.','Richard Wagner in Bayreuth. Translated by A. M. Ludovici.']],
-1878:[['Convictions are more dangerous enemies of truth than lies.','Human, All-Too-Human, 483. Translated by Helen Zimmern.']],
-1879:[['I too have been in the underworld, even as Odysseus, and I shall often be there again.','Miscellaneous Maxims and Opinions, 408. Translated by Paul V. Cohn.']],
-1880:[['You must know that I love shadows even as I love light.','The Wanderer and His Shadow. Translated by Paul V. Cohn.']],
-1881:[['There are many dawns which have yet to shed their light.','From the Rig-Veda, the motto of Daybreak. Translated by J. M. Kennedy.']],
-1882:[['Have you ever heard of the madman who on a bright morning lighted a lantern and ran to the market-place calling out unceasingly: ‘I seek God! I seek God!’','The Gay Science, 125. Translated by Thomas Common.']],
-1883:[['What is great in man is that he is a bridge and not a goal …','Prologue, Part I, '+Z],['What is heavy? so asketh the load-bearing spirit; then kneeleth it down like the camel, and wanteth to be well laden.',M3],['To create new values—that, even the lion cannot yet accomplish: but to create itself freedom for new creating—that can the might of the lion do.',M3],['Innocence is the child, and forgetfulness, a new beginning, a game, a self-rolling wheel, a first movement, a holy Yea.',M3],['It is the stillest words which bring the storm. Thoughts that come with doves’ footsteps guide the world.','The Stillest Hour, Part II, '+Z]],
-1884:[['Everything goeth, everything returneth; eternally rolleth the wheel of existence.','The Convalescent, Part III, '+Z]],
-1885:[['With my best bait shall I allure to myself to-day the strangest human fish!','The Honey Sacrifice, Part IV, '+Z]],
-1886:[['He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee.','Beyond Good and Evil, 146. Translated by Helen Zimmern.']],
-1887:[['It is not surprising that the lambs should bear a grudge against the great birds of prey …','The Genealogy of Morals, first essay, 13. Translated by Horace B. Samuel.']],
-1888:[['All that is good is easy, everything divine runs with light feet.','The Case of Wagner, 1. Translated by A. M. Ludovici.']],
-1889:[['There are more idols than realities in the world.','Twilight of the Idols, preface. Translated by A. M. Ludovici.']]};
-let said=null,scene=0;function sayLine(i){const v=$('#verse');if(!v)return;const L=LINES[scene];if(i===null||!L||i>=L.length){said=null;v.classList.remove('on');return;}said=i;const[q,w]=L[i];v.replaceChildren(el('p',{},'“'+q+'”'),el('p',{class:'small'},w+(L.length>1?' '+(i+1)+' of '+L.length+'.':'')));v.classList.add('on');}
+1872:[["… nur als aesthetisches Phänomen ist das Dasein und die Welt ewig gerechtfertigt …", "… only as an aesthetic phenomenon are existence and the world eternally justified …", "The Birth of Tragedy, 5"]],
+1873:[["Wie, wenn wir auch noch erführen, wie viel Pfeifen der Philister täglich nach der Ordnung des neuen Glaubens raucht …", "What if we could also learn how many pipes the philistine smokes each day under the rules of the new faith …", "David Strauss, the Confessor and the Writer, 4"]],
+1874:[["Betrachte die Heerde, die an dir vorüberweidet: sie weiss nicht was Gestern, was Heute ist …", "Look at the herd grazing past you: it does not know what yesterday is, or today …", "On the Uses and Disadvantages of History for Life, 1"], ["Niemand kann dir die Brücke bauen, auf der gerade du über den Fluss des Lebens schreiten musst, niemand ausser dir allein.", "No one can build you the bridge on which you, of all people, must cross the river of life, no one but you alone.", "Schopenhauer as Educator, 1"]],
+1876:[["Damit ein Ereignis Grösse habe, muss zweierlei zusammenkommen: der grosse Sinn Derer, die es vollbringen und der grosse Sinn Derer, die es erleben.", "For an event to have greatness, two things must come together: the great spirit of those who bring it about, and the great spirit of those who live through it.", "Richard Wagner in Bayreuth, 1"]],
+1878:[["Ueberzeugungen sind gefährlichere Feinde der Wahrheit, als Lügen.", "Convictions are more dangerous enemies of truth than lies.", "Human, All-Too-Human, 483"]],
+1879:[["Auch ich bin in der Unterwelt gewesen, wie Odysseus, und werde es noch öfter sein …", "I too have been in the underworld, like Odysseus, and I will be there many times more …", "Mixed Opinions and Maxims, 408"]],
+1880:[["Du wirst es wissen, ich liebe den Schatten, wie ich das Licht liebe.", "You will know this: I love the shadow as I love the light.", "The Wanderer and his Shadow, opening dialogue"]],
+1881:[["Es giebt so viele Morgenröthen, die noch nicht geleuchtet haben.", "There are so many dawns that have not yet shone.", "The motto of Daybreak, from the Rigveda"]],
+1882:[["Habt ihr nicht von jenem tollen Menschen gehört, der am hellen Vormittage eine Laterne anzündete, auf den Markt lief und unaufhörlich schrie: ‚Ich suche Gott! Ich suche Gott!‘", "Have you not heard of the madman who lit a lantern in the bright morning, ran to the marketplace and cried without ceasing: ‘I seek God! I seek God!’", "The Gay Science, 125"]],
+1883:[["Was gross ist am Menschen, das ist, dass er eine Brücke und kein Zweck ist …", "What is great in man is that he is a bridge and not a goal …", "Thus Spoke Zarathustra, Part I, Prologue 4"], ["Was ist schwer? so fragt der tragsame Geist, so kniet er nieder, dem Kameele gleich, und will gut beladen sein.", "What is heavy? asks the spirit that would bear much, and it kneels down like the camel and wants to be well laden.", "Thus Spoke Zarathustra, Part I, Of the Three Metamorphoses"], ["Neue Werthe schaffen — das vermag auch der Löwe noch nicht: aber Freiheit sich schaffen zu neuem Schaffen — das vermag die Macht des Löwen.", "To create new values: even the lion cannot yet do that. But to create for itself the freedom for new creating: that is in the lion’s power.", "Thus Spoke Zarathustra, Part I, Of the Three Metamorphoses"], ["Unschuld ist das Kind und Vergessen, ein Neubeginnen, ein Spiel, ein aus sich rollendes Rad, eine erste Bewegung, ein heiliges Ja-sagen.", "The child is innocence and forgetting, a new beginning, a game, a wheel that rolls of itself, a first movement, a sacred Yes.", "Thus Spoke Zarathustra, Part I, Of the Three Metamorphoses"], ["Die stillsten Worte sind es, welche den Sturm bringen. Gedanken, die mit Taubenfüssen kommen, lenken die Welt.", "It is the stillest words that bring the storm. Thoughts that come on doves’ feet guide the world.", "Thus Spoke Zarathustra, Part II, The Stillest Hour"]],
+1884:[["Alles geht, Alles kommt zurück; ewig rollt das Rad des Seins.", "Everything goes, everything comes back; the wheel of being rolls for ever.", "Thus Spoke Zarathustra, Part III, The Convalescent 2"]],
+1885:[["Mit meinem besten Köder ködere ich mir heute die wunderlichsten Menschen-Fische!", "With my best bait I shall lure the strangest human fish today!", "Thus Spoke Zarathustra, Part IV, The Honey Sacrifice"]],
+1886:[["Wer mit Ungeheuern kämpft, mag zusehn, dass er nicht dabei zum Ungeheuer wird. Und wenn du lange in einen Abgrund blickst, blickt der Abgrund auch in dich hinein.", "Whoever fights monsters should take care not to become a monster himself. And if you look long into an abyss, the abyss looks into you as well.", "Beyond Good and Evil, 146"]],
+1887:[["Dass die Lämmer den grossen Raubvögeln gram sind, das befremdet nicht …", "That the lambs bear the great birds of prey a grudge is nothing strange …", "On the Genealogy of Morals, first essay, 13"]],
+1888:[["Das Gute ist leicht, alles Göttliche läuft auf zarten Füssen …", "What is good is light, everything divine runs on tender feet …", "The Case of Wagner, 1"]],
+1889:[["Es giebt mehr Götzen als Realitäten in der Welt …", "There are more idols than realities in the world …", "Twilight of the Idols, Foreword"]]};
+let said=null,scene=0;function sayLine(i){const v=$('#verse');if(!v)return;const L=LINES[scene];if(i===null||!L||i>=L.length){said=null;v.classList.remove('on');return;}said=i;const[d,q,w]=L[i];v.replaceChildren(el('p',{lang:'de',class:'de'},'„'+d+'“'),el('p',{},'“'+q+'”'),el('p',{class:'small'},w+'. Translated by Claude.'+(L.length>1?' '+(i+1)+' of '+L.length+'.':'')));v.classList.add('on');}
 function heSpeaks(){const S=Scene.s,y=Math.round(S.year),b=$('#him'),on=view==='years'&&!Beyond.on&&LINES[y]&&Math.abs(S.year-y)<.3&&S.veil<.3;if(said!==null&&(!on||y!==scene))sayLine(null);if(!b)return;b.hidden=!on;if(!on)return;
  if(scene!==y||!b.ariaLabel){scene=y;b.setAttribute('aria-label','Nietzsche. Tap for a line from the work of '+y);}const[x0,y0,x1,y1]=Scene.walkerBox();b.style.width=x1-x0+'px';b.style.height=y1-y0+'px';b.style.transform=`translate(${x0}px,${y0}px)`;}
 function labels(){inks();edgeColour();heSpeaks();if(view!=='years')return;const b=$$('#peaks button:not(#him)');const w=innerWidth;const N=$('#now'),nx=N.offsetLeft-30,ny=N.offsetTop-20;b.forEach((e,i)=>{const[x,y]=Scene.peak(i);const vis=x>-40&&x<w+40&&y>90&&!(x>nx&&y>ny)&&(moved||x>w*.36||i===yi);e.style.opacity=vis?Math.max(0,1-Scene.s.veil*2.2):0;e.style.pointerEvents=vis?'':'none';if(vis)e.style.transform=`translate(${x}px,${y-4}px) translate(-50%,-100%)`;});}
 function buildYears(){const mx=Math.max(...YEARS.map(y=>own(y).length));$('#bars').replaceChildren(...YEARS.map(y=>el('i',{style:'height:'+(6+94*Math.sqrt(own(y).length/mx))+'%'})));
- $('#peaks').replaceChildren(...YEARS.map((y,i)=>el('button',{type:'button',tabindex:-1,'aria-label':y+', '+plural(own(y).length,'letter'),onclick:()=>{if(dragged)return;if(i===yi)go('y-'+y);else setYear(i,true);}},String(y))),el('button',{type:'button',id:'him',hidden:true,onclick:()=>{if(!dragged)sayLine(said===null?0:said+1);}}));if(!$('#verse'))$('#years').append(el('div',{id:'verse',role:'status',onclick:()=>sayLine(null)}));
+ $('#peaks').replaceChildren(...YEARS.map((y,i)=>el('button',{type:'button',tabindex:-1,'aria-label':y+', '+plural(own(y).length,'letter'),onclick:()=>{if(dragged)return;if(i===yi)go('y-'+y);else setYear(i,true);}},String(y))),el('button',{type:'button',id:'him',hidden:true,onclick:()=>{if(!dragged)sayLine(said===null?0:said+1);}}));if(!$('#verse'))$('#years').append(el('div',{id:'verse',role:'status',onclick:()=>sayLine(said===null?null:said+1)}));
  $('#yRange').max=YEARS.length-1;$('#yRange').oninput=e=>setYear(+e.target.value,true);$('#yPrev').onclick=()=>setYear(yi-1,true);$('#yNext').onclick=pastEdge;$('#openYear').onclick=()=>go('y-'+YEARS[yi]);
  const v=$('#years');let px=0,sx=0,down=false,wt=0,wa=0;v.addEventListener('pointerdown',e=>{if(Beyond.on||e.target.closest('#track,#now'))return;down=true;dragged=false;px=e.clientX;sx=Scene.s.tx;});
  addEventListener('pointermove',e=>{Scene.s.tmx=(e.clientX/innerWidth-.5)*2;Scene.s.tmy=(e.clientY/innerHeight-.5)*2;if(!down)return;const dx=e.clientX-px;if(Math.abs(dx)>8&&!dragged){dragged=true;v.classList.add('drag');}if(dragged){const x=sx-dx/innerHeight*1.25;const i=Math.round(x/Scene.SP);if(i!==yi)setYear(i,true);Scene.s.tx=Math.max(-.2,Math.min((YEARS.length-1)*Scene.SP+.2,x));}});
@@ -261,9 +279,10 @@ let cur=null,rq=null,mode='both',enSrc='';try{mode=localStorage.getItem('nl.mode
 const paras=(p,lang)=>{const d=el('div',{class:'txt',lang});for(const[c,h]of p)d.append(el('p',{class:c,html:safe(h)}));return d;};
 function hilite(root,q){const X=rx(q);if(!X)return;const all=new RegExp(X.map(x=>x.source).join('|'),'giu');const w=document.createTreeWalker(root,4),ns=[];while(w.nextNode())ns.push(w.currentNode);for(const n of ns){const ms=[...n.data.matchAll(all)].filter(m=>m[0]);if(!ms.length)continue;const f=document.createDocumentFragment();let i=0;for(const m of ms){f.append(n.data.slice(i,m.index),el('mark',{},m[0]));i=m.index+m[0].length;}f.append(n.data.slice(i));n.replaceWith(f);}}
 // the setting: once a letter has English, its German stays out of sight until asked for
-const OPT={hideDe:false,hideSrc:false,hideCav:false};let hideDe=false;
+// all three start switched on; a choice made in Settings is kept on the device
+const OPT={hideDe:true,hideSrc:true,hideCav:true};let hideDe=false;
 function useOpt(o){for(const k in OPT)if(typeof o?.[k]==='boolean')OPT[k]=o[k];hideDe=OPT.hideDe;document.body.classList.toggle('nosrc',OPT.hideSrc);document.body.classList.toggle('nocav',OPT.hideCav);}
-try{useOpt({hideDe:localStorage.getItem('nl.hideDe')==='1',...JSON.parse(localStorage.getItem('nl.opt')||'{}')});}catch(e){}
+try{const old=localStorage.getItem('nl.hideDe');useOpt({hideDe:old===null?true:old==='1',...JSON.parse(localStorage.getItem('nl.opt')||'{}')});}catch(e){}
 Store.on(()=>{if(cur)$('#reader')._sync?.();});
 Store.on(()=>{const v=Store.st.get('reading');if(!v)return;const was=hideDe;useOpt(v);try{localStorage.setItem('nl.opt',JSON.stringify(OPT));}catch(e){}if(cur&&was!==hideDe)$('#reader')._paint?.();});
 async function openLetter(r){cur=r;let peek=false,trOk=false;const box=$('#reader');const L=ctx.includes(r)?ctx:R;const i=L.indexOf(r);const step=d=>{const n=L[i+d];if(n)go('l-'+slug(n.id));};box._step=step;

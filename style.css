@@ -45,7 +45,13 @@ body.scrolled #top,body.reading #top{background:var(--paper);color:var(--ink);bo
 #hero.gone{opacity:0;transform:translateY(-26px)}
 #peaks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #peaks button{position:absolute;left:0;top:0;pointer-events:auto;color:var(--onsky);font:400 19px/1 var(--serif);padding:8px 10px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;transition:opacity .3s;will-change:transform}
-#peaks button::after{content:"";width:1px;height:14px;background:currentColor;opacity:.75}#peaks .on{font-size:30px}#peaks #him{padding:0;min-height:0;z-index:1}#peaks #him::after{content:none}
+#peaks button::after{content:"";width:1px;height:14px;background:currentColor;opacity:.75}#peaks .on{font-size:30px}#peaks #him{-webkit-tap-highlight-color:transparent;padding:0;min-height:0;z-index:1}
+/* a book appeared this year: the notebook behind his back gives off a small light */
+#peaks #him::after{content:"";position:absolute;left:38.8%;top:58%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffe2a6;opacity:1;box-shadow:0 0 7px 3px #ffcf7dcc,0 0 18px 8px #ffbe5c55;animation:lamp 3.2s ease-in-out infinite}#peaks #him::before{content:"";position:absolute;left:38.8%;top:58%;width:14px;height:14px;margin:-7px;border-radius:50%;border:1.5px solid #ffe2a6;animation:ring 3.2s ease-out infinite}
+@keyframes lamp{50%{opacity:.62}}@keyframes ring{0%{transform:scale(.4);opacity:.95}70%,100%{transform:scale(2.6);opacity:0}}
+#years:has(#verse.on) #peaks button:not(#him){opacity:0!important}
+#verse .de{font-style:italic;font-size:.86em!important;color:var(--dim);margin-bottom:9px}#nowText .book i{font:italic 400 1.09em/1.2 var(--serif)}
+
 #verse{position:absolute;z-index:3;top:clamp(74px,11vh,104px);left:clamp(18px,4vw,64px);translate:0 -10px;width:min(440px,calc(100% - 28px));background:var(--paper);color:var(--ink);padding:16px 20px;border-radius:4px;box-shadow:0 10px 40px #0b1a3440;opacity:0;visibility:hidden;transition:opacity .45s,translate .45s,visibility .45s;cursor:pointer}#verse.on{opacity:1;visibility:visible;translate:0 0}#verse p{margin:0;font:400 19px/1.45 var(--serif)}#verse .small{margin-top:10px;font:400 13px/1.4 var(--sans)}#peaks button:hover{text-decoration:underline;text-underline-offset:4px}
 #now{position:absolute;right:clamp(18px,5vw,76px);bottom:104px;width:min(430px,42vw);color:var(--onfog);transition:color .5s}
 #now>*{position:relative}#now::before{content:"";pointer-events:none;position:absolute;inset:-60px -110px -130px -120px;background:radial-gradient(closest-side,var(--fogc) 35%,transparent);opacity:.72;filter:blur(14px);transition:background .5s}#nowYear{font:400 clamp(64px,8vw,112px)/.86 var(--serif);letter-spacing:-.02em}
