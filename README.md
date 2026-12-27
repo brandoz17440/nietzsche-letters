@@ -42,6 +42,10 @@ In a year when a book of his appeared, the caption names it and the notebook beh
 | `wind.js`, `piano.js` | Ambience |
 | `data/channel.bin` | A private set of letters, encrypted (AES-256-GCM). The site opens it only with the owner’s key |
 
+## The iPhone app
+
+`ios/` holds an iPhone app made from this site, without the private letters. [ios/README.md](ios/README.md) explains how to upload it to Apple.
+
 ## Sources and licences
 
 - **German text:** [Digitale Kritische Gesamtausgabe](https://www.nietzschesource.org/eKGWB/) (eKGWB), edited by Paolo D’Iorio, based on the critical text by Giorgio Colli and Mazzino Montinari. Released by Nietzsche Source under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

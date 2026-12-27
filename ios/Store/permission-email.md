@@ -10,7 +10,7 @@ The app holds the 3,092 letters that Nietzsche Source publishes, 2,876 by Nietzs
 I understand that the edition is released under CC BY-NC-ND 4.0, and that this licence does not allow me to share a translation. I am therefore writing to ask whether you would permit me to:
 
 1. include the German text of the letters, and the facsimile images that accompany some of them, in a free app with no advertising;
-2. publish an English translation of them in the app and on its website, https://brandoz17440.github.io/nietzsche-letters/;
+2. publish an English translation of them in the app and on its website, https://brandoz17440.github.io/nietzsche-letters/, which is already online;
 3. distribute the app through Apple’s App Store, which applies its own copy protection to every app.
 
 The English is a machine translation that no scholar has checked, and the app says so. If that gives you pause, I would like to hear it. I would also welcome any wording you want for the credit, or any condition you would set.
