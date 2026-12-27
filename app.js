@@ -96,7 +96,7 @@ const own=y=>YC[y]||[];
 function setYear(i,user){edge=0;i=Math.max(0,Math.min(YEARS.length-1,i));if(user&&!moved){moved=true;$('#hero').classList.add('gone');}yi=i;Scene.s.tx=i*Scene.SP;$('#yRange').value=i;const y=YEARS[i],rs=own(y);
  $('#nowYear').textContent=y;const pl=tally(rs,r=>placeName(r)).slice(0,3).map(x=>x[0]);const t=$('#nowText');t.replaceChildren(el('p',{},el('b',{},plural(rs.length,'letter')),y===1889?', in the last days before and after his collapse':y>1844?', '+(y===1850?'aged 5 and 6':'aged '+(y-1845)+' to '+(y-1844)):''));
  if(pl.length)t.append(el('p',{class:'small',style:'color:inherit'},'Mostly from '+(pl.length>1?pl.slice(0,-1).join(', ')+' and '+pl.at(-1):pl[0])));if(LIFE[y])t.append(el('p',{class:'more'},LIFE[y][0]));
- $('#openYear').textContent='Open '+y;$('#yRange').setAttribute('aria-valuetext',y+', '+plural(rs.length,'letter'));$$('#bars i').forEach((b,k)=>b.classList.toggle('on',k===i));$$('#peaks button:not(.beast)').forEach((b,k)=>b.classList.toggle('on',k===i));}
+ $('#openYear').textContent='Open '+y;$('#yRange').setAttribute('aria-valuetext',y+', '+plural(rs.length,'letter'));$$('#bars i').forEach((b,k)=>b.classList.toggle('on',k===i));$$('#peaks button:not(#him)').forEach((b,k)=>b.classList.toggle('on',k===i));}
 const lum=c=>{const f=c.map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2];};
 const css=c=>'rgb('+c.map(v=>Math.round(v*255)).join(' ')+')';
 let inkY=-1;function inks(){const y=Math.round(Scene.s.year*4)/4;if(y===inkY)return;inkY=y;const L=Scene.light(y),fog=L[4],sky=L[2].map((v,i)=>v*.5+L[3][i]*.5);const st=document.documentElement.style;st.setProperty('--onfog',lum(fog)>.19?'#111a1c':'#f2f5fb');st.setProperty('--fogc',lum(fog)>.19?css(fog):'#111a2c');st.setProperty('--onsky',lum(sky)>.2?'#111a24':'#fff');}
@@ -104,37 +104,32 @@ let inkY=-1;function inks(){const y=Math.round(Scene.s.year*4)/4;if(y===inkY)ret
 const IOS=CSS.supports('-webkit-touch-callout','none');if(IOS)document.documentElement.classList.add('ios');
 let eT=0;function edgeColour(){const n=performance.now(),R=document.documentElement;if(!R.classList.contains('ios')||n-eT<500)return;eT=n;let c=Scene.top(12);if(!c||!Array.isArray(c[0]))return;if(view&&view!=='years')c=c.map(p=>p.map((v,i)=>v*.31+[13,26,53][i]*.69));
  const rgb=p=>'rgb('+p.map(Math.round).join(' ')+')',g='linear-gradient(90deg,'+c.map(rgb).join(',')+')';if(g===edgeColour.last)return;edgeColour.last=g;R.style.setProperty('--edge',rgb([0,1,2].map(i=>c.reduce((a,p)=>a+p[i],0)/c.length)));R.style.setProperty('--edge-sky',g);}
-// a scene for every year in which a work of his appeared. A tap on it opens a line from that book, in an English version old
-// enough to be free to print. [part of the scene, the line, where it stands]
+// tap him in a year when a book of his appeared and he speaks a line from it; tap again for the next. In English versions old
+// enough to be free to print. [the line, where it stands]
 const Z='Thus Spake Zarathustra. Translated by Thomas Common.',M3='The Three Metamorphoses, '+Z;
 const LINES={
-1872:[['Dionysus aboard his ship','… only as an æsthetic phenomenon is existence and the world eternally justified.','The Birth of Tragedy. Translated by W. A. Haussmann.']],
-1873:[['A man with a pipe, adrift in his armchair','If we could but learn how many pipes the Philistine smokes daily …','David Strauss, the Confessor and the Writer. Translated by A. M. Ludovici.']],
-1874:[['Cows grazing','Consider the herds that are feeding yonder: they know not the meaning of yesterday or to-day …','On the Use and Abuse of History. Translated by Adrian Collins.']],
-1876:[['A swan drawing a boat','For an event to be great, two things must be united—the lofty sentiment of those who accomplish it, and the lofty sentiment of those who witness it.','Richard Wagner in Bayreuth. Translated by A. M. Ludovici.']],
-1878:[['An open cage','Convictions are more dangerous enemies of truth than lies.','Human, All-Too-Human, 483. Translated by Helen Zimmern.']],
-1879:[['The ferry to Hades','I too have been in the underworld, even as Odysseus, and I shall often be there again.','Miscellaneous Maxims and Opinions, 408. Translated by Paul V. Cohn.']],
-1880:[['A shadow on the mist','You must know that I love shadows even as I love light.','The Wanderer and His Shadow. Translated by Paul V. Cohn.']],
-1881:[['A second dawn','There are many dawns which have yet to shed their light.','From the Rig-Veda, the motto of Daybreak. Translated by J. M. Kennedy.']],
-1882:[['A man with a lantern','Have you ever heard of the madman who on a bright morning lighted a lantern and ran to the market-place calling out unceasingly: ‘I seek God! I seek God!’','The Gay Science, 125. Translated by Thomas Common.']],
-1883:[['Camel','What is heavy? so asketh the load-bearing spirit; then kneeleth it down like the camel, and wanteth to be well laden.',M3],['Lion','To create new values—that, even the lion cannot yet accomplish: but to create itself freedom for new creating—that can the might of the lion do.',M3],['Child','Innocence is the child, and forgetfulness, a new beginning, a game, a self-rolling wheel, a first movement, a holy Yea.',M3],['The bridge','What is great in man is that he is a bridge and not a goal …','Prologue, Part I, '+Z]],
-1884:[['An eagle with a serpent round its neck','Everything goeth, everything returneth; eternally rolleth the wheel of existence.','The Convalescent, Part III, '+Z]],
-1885:[['A fisherman','With my best bait shall I allure to myself to-day the strangest human fish!','The Honey Sacrifice, Part IV, '+Z]],
-1886:[['A monster','He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee.','Beyond Good and Evil, 146. Translated by Helen Zimmern.']],
-1887:[['Lambs, and a bird of prey','It is not surprising that the lambs should bear a grudge against the great birds of prey …','The Genealogy of Morals, first essay, 13. Translated by Horace B. Samuel.']],
-1888:[['A swan boat, sinking','All that is good is easy, everything divine runs with light feet.','The Case of Wagner, 1. Translated by A. M. Ludovici.']],
-1889:[['The idols and the hammer','There are more idols than realities in the world.','Twilight of the Idols, preface. Translated by A. M. Ludovici.']]};
-let said=null,scene=0;function sayLine(i){const v=$('#verse');if(!v)return;if(i===null||said===i){said=null;v.classList.remove('on');return;}said=i;const[,q,w]=LINES[scene][i];v.replaceChildren(el('p',{},'“'+q+'”'),el('p',{class:'small'},w));v.classList.add('on');}
-function sceneSpots(){const S=Scene.s,y=Math.round(S.year),on=view==='years'&&!Beyond.on&&Scene.spots&&LINES[y]&&Math.abs(S.year-y)<.3&&S.veil<.3;if(said!==null&&(!on||y!==scene))sayLine(null);const T=on?Scene.spots(y):[];scene=y;
- $$('#peaks .beast').forEach((b,i)=>{const t=T[i];b.hidden=!t;if(!t)return;const gx=Math.max(0,44-t[2]+t[0])/2,gy=Math.max(0,44-t[3]+t[1])/2;b.style.width=t[2]-t[0]+2*gx+'px';b.style.height=t[3]-t[1]+2*gy+'px';b.style.transform=`translate(${t[0]-gx}px,${t[1]-gy}px)`;const n=LINES[y][i][0];if(b.ariaLabel!==n)b.setAttribute('aria-label',n);});}
-// the names of the towns, lettered on the water below them
-function townNames(){const w=innerWidth,v=Math.max(0,1-Scene.s.veil*2.2),T=Scene.towns?Scene.towns():[],box=$('#towns');if(!box)return;if(box.children.length!==T.length)box.replaceChildren(...T.map(t=>el('span',{},t[2])));const N=$('#now'),yy=Math.round(Scene.s.year),bx=[yy-1,yy,yy+1].flatMap(q=>Scene.WORKS[q]&&Scene.WORKS[q].y<.1?Scene.spots(q):[]),nl=N.offsetLeft-8,nr=nl+N.offsetWidth+16,nt=N.offsetTop;
- const taken=[];T.map((t,i)=>[...t,i]).sort((a,b)=>Math.abs(a[0]-w/2)-Math.abs(b[0]-w/2)).forEach(([x,y,,,i])=>{const e=box.children[i];let on=x>-90&&x<w+90;if(on){const h=(e._w??=e.offsetWidth)/2+5;if(y+17>nt&&x+h>nl&&x-h<nr){if(y+17-nt<16)y=nt-17;else on=false;}
-  // clear of the walker and his crag
-  const[l,r]=Scene.walkerAt(y+8);if(x+h>l&&x-h<r){if(x<l+74)x=l-h;else if(x>r-4)x=r+h;else on=false;}if(bx.some(q=>x+h>q[0]+6&&x-h<q[2]-6&&y+13>q[1]&&y<q[3])||taken.some(q=>x+h>q[0]&&x-h<q[1]))on=false;if(on)taken.push([x-h,x+h]);}e.style.opacity=on?v:0;if(on)e.style.transform=`translate(${x}px,${y}px) translate(-50%,0)`;});}
-function labels(){inks();edgeColour();sceneSpots();if(view!=='years')return;townNames();const b=$$('#peaks button:not(.beast)');const w=innerWidth;const N=$('#now'),nx=N.offsetLeft-30,ny=N.offsetTop-20;b.forEach((e,i)=>{const[x,y]=Scene.peak(i);const vis=x>-40&&x<w+40&&y>90&&!(x>nx&&y>ny)&&(moved||x>w*.36||i===yi);e.style.opacity=vis?Math.max(0,1-Scene.s.veil*2.2):0;e.style.pointerEvents=vis?'':'none';if(vis)e.style.transform=`translate(${x}px,${y-4}px) translate(-50%,-100%)`;});}
+1872:[['… only as an æsthetic phenomenon is existence and the world eternally justified.','The Birth of Tragedy. Translated by W. A. Haussmann.']],
+1873:[['If we could but learn how many pipes the Philistine smokes daily …','David Strauss, the Confessor and the Writer. Translated by A. M. Ludovici.']],
+1874:[['Consider the herds that are feeding yonder: they know not the meaning of yesterday or to-day …','On the Use and Abuse of History. Translated by Adrian Collins.'],['No one can build thee the bridge, over which thou must cross the river of life, save thyself alone.','Schopenhauer as Educator, 1. Translated by Adrian Collins.']],
+1876:[['For an event to be great, two things must be united—the lofty sentiment of those who accomplish it, and the lofty sentiment of those who witness it.','Richard Wagner in Bayreuth. Translated by A. M. Ludovici.']],
+1878:[['Convictions are more dangerous enemies of truth than lies.','Human, All-Too-Human, 483. Translated by Helen Zimmern.']],
+1879:[['I too have been in the underworld, even as Odysseus, and I shall often be there again.','Miscellaneous Maxims and Opinions, 408. Translated by Paul V. Cohn.']],
+1880:[['You must know that I love shadows even as I love light.','The Wanderer and His Shadow. Translated by Paul V. Cohn.']],
+1881:[['There are many dawns which have yet to shed their light.','From the Rig-Veda, the motto of Daybreak. Translated by J. M. Kennedy.']],
+1882:[['Have you ever heard of the madman who on a bright morning lighted a lantern and ran to the market-place calling out unceasingly: ‘I seek God! I seek God!’','The Gay Science, 125. Translated by Thomas Common.']],
+1883:[['What is great in man is that he is a bridge and not a goal …','Prologue, Part I, '+Z],['What is heavy? so asketh the load-bearing spirit; then kneeleth it down like the camel, and wanteth to be well laden.',M3],['To create new values—that, even the lion cannot yet accomplish: but to create itself freedom for new creating—that can the might of the lion do.',M3],['Innocence is the child, and forgetfulness, a new beginning, a game, a self-rolling wheel, a first movement, a holy Yea.',M3],['It is the stillest words which bring the storm. Thoughts that come with doves’ footsteps guide the world.','The Stillest Hour, Part II, '+Z]],
+1884:[['Everything goeth, everything returneth; eternally rolleth the wheel of existence.','The Convalescent, Part III, '+Z]],
+1885:[['With my best bait shall I allure to myself to-day the strangest human fish!','The Honey Sacrifice, Part IV, '+Z]],
+1886:[['He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee.','Beyond Good and Evil, 146. Translated by Helen Zimmern.']],
+1887:[['It is not surprising that the lambs should bear a grudge against the great birds of prey …','The Genealogy of Morals, first essay, 13. Translated by Horace B. Samuel.']],
+1888:[['All that is good is easy, everything divine runs with light feet.','The Case of Wagner, 1. Translated by A. M. Ludovici.']],
+1889:[['There are more idols than realities in the world.','Twilight of the Idols, preface. Translated by A. M. Ludovici.']]};
+let said=null,scene=0;function sayLine(i){const v=$('#verse');if(!v)return;const L=LINES[scene];if(i===null||!L||i>=L.length){said=null;v.classList.remove('on');return;}said=i;const[q,w]=L[i];v.replaceChildren(el('p',{},'“'+q+'”'),el('p',{class:'small'},w+(L.length>1?' '+(i+1)+' of '+L.length+'.':'')));v.classList.add('on');}
+function heSpeaks(){const S=Scene.s,y=Math.round(S.year),b=$('#him'),on=view==='years'&&!Beyond.on&&LINES[y]&&Math.abs(S.year-y)<.3&&S.veil<.3;if(said!==null&&(!on||y!==scene))sayLine(null);if(!b)return;b.hidden=!on;if(!on)return;
+ if(scene!==y||!b.ariaLabel){scene=y;b.setAttribute('aria-label','Nietzsche. Tap for a line from the work of '+y);}const[x0,y0,x1,y1]=Scene.walkerBox();b.style.width=x1-x0+'px';b.style.height=y1-y0+'px';b.style.transform=`translate(${x0}px,${y0}px)`;}
+function labels(){inks();edgeColour();heSpeaks();if(view!=='years')return;const b=$$('#peaks button:not(#him)');const w=innerWidth;const N=$('#now'),nx=N.offsetLeft-30,ny=N.offsetTop-20;b.forEach((e,i)=>{const[x,y]=Scene.peak(i);const vis=x>-40&&x<w+40&&y>90&&!(x>nx&&y>ny)&&(moved||x>w*.36||i===yi);e.style.opacity=vis?Math.max(0,1-Scene.s.veil*2.2):0;e.style.pointerEvents=vis?'':'none';if(vis)e.style.transform=`translate(${x}px,${y-4}px) translate(-50%,-100%)`;});}
 function buildYears(){const mx=Math.max(...YEARS.map(y=>own(y).length));$('#bars').replaceChildren(...YEARS.map(y=>el('i',{style:'height:'+(6+94*Math.sqrt(own(y).length/mx))+'%'})));
- $('#peaks').replaceChildren(...YEARS.map((y,i)=>el('button',{type:'button',tabindex:-1,'aria-label':y+', '+plural(own(y).length,'letter'),onclick:()=>{if(dragged)return;if(i===yi)go('y-'+y);else setYear(i,true);}},String(y))),...[3,2,1,0].reverse().map(i=>el('button',{type:'button',class:'beast',hidden:true,onclick:()=>{if(!dragged)sayLine(i);}})));if(!$('#towns'))$('#peaks').before(el('div',{id:'towns','aria-hidden':'true'}));if(!$('#verse'))$('#years').append(el('div',{id:'verse',role:'status',onclick:()=>sayLine(null)}));
+ $('#peaks').replaceChildren(...YEARS.map((y,i)=>el('button',{type:'button',tabindex:-1,'aria-label':y+', '+plural(own(y).length,'letter'),onclick:()=>{if(dragged)return;if(i===yi)go('y-'+y);else setYear(i,true);}},String(y))),el('button',{type:'button',id:'him',hidden:true,onclick:()=>{if(!dragged)sayLine(said===null?0:said+1);}}));if(!$('#verse'))$('#years').append(el('div',{id:'verse',role:'status',onclick:()=>sayLine(null)}));
  $('#yRange').max=YEARS.length-1;$('#yRange').oninput=e=>setYear(+e.target.value,true);$('#yPrev').onclick=()=>setYear(yi-1,true);$('#yNext').onclick=pastEdge;$('#openYear').onclick=()=>go('y-'+YEARS[yi]);
  const v=$('#years');let px=0,sx=0,down=false,wt=0,wa=0;v.addEventListener('pointerdown',e=>{if(Beyond.on||e.target.closest('#track,#now'))return;down=true;dragged=false;px=e.clientX;sx=Scene.s.tx;});
  addEventListener('pointermove',e=>{Scene.s.tmx=(e.clientX/innerWidth-.5)*2;Scene.s.tmy=(e.clientY/innerHeight-.5)*2;if(!down)return;const dx=e.clientX-px;if(Math.abs(dx)>8&&!dragged){dragged=true;v.classList.add('drag');}if(dragged){const x=sx-dx/innerHeight*1.25;const i=Math.round(x/Scene.SP);if(i!==yi)setYear(i,true);Scene.s.tx=Math.max(-.2,Math.min((YEARS.length-1)*Scene.SP+.2,x));}});
@@ -375,6 +370,18 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.m
 
 /* ---------- no page zoom ---------- */
 // Safari ignores the viewport setting, so refuse its pinch here. The map keeps its own zoom.
+// On an iPhone's Home Screen, iOS can leave the app short after the keyboard closes or on the way back from another page, with
+// bare background below it. When the height drops under the tallest seen at this width, make iOS measure the screen again:
+// lay the page out afresh, then give it the full height and scroll it a little, which is what a finger would do.
+if(IOS&&navigator.standalone===true){const root=document.documentElement,tall={};let timers=[],busy=false;
+ const typing=()=>document.activeElement?.matches('textarea,select,input:not([type=range])'),gap=()=>{const w=innerWidth,h=innerHeight;tall[w]=Math.max(tall[w]||0,h);return tall[w]-h;};
+ const done=()=>{busy=false;root.classList.remove('short');root.style.removeProperty('--tall');scrollTo(0,0);try{Scene.size();}catch(e){}Scene.s.dirty=true;};
+ const mend=n=>{if(typing()||document.hidden||$('#dlg').open){busy=false;return;}if(gap()<5)return done();if(n>4){busy=false;return;}
+  busy=true;root.style.setProperty('--tall',tall[innerWidth]+'px');root.classList.add('short');const at=['#sheet','#reader'].map($).filter(e=>e&&!e.hidden).map(e=>{e.style.animation='none';return[e,e.scrollTop];});
+  document.body.style.display='none';void root.offsetHeight;document.body.style.display='';at.forEach(([e,y])=>e.scrollTop=y);
+  requestAnimationFrame(()=>{scrollTo(0,24);requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,0);setTimeout(()=>mend(n+1),260);}));});};
+ const look=()=>{timers.forEach(clearTimeout);timers=[180,700,1600].map(t=>setTimeout(()=>{if(!busy&&!typing()&&gap()>=5)mend(0);else if(!busy&&root.classList.contains('short')&&gap()<5)done();},t));};
+ gap();for(const t of['resize','focusout','pageshow','focus','orientationchange','hashchange'])addEventListener(t,look);document.addEventListener('visibilitychange',look);window.visualViewport?.addEventListener('resize',look);}
 for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
 

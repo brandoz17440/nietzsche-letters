@@ -27,7 +27,7 @@ Every summit is a year, and its height is the number of letters he wrote. The co
 
 Towns, their positions and the lie of the land are in `TOWNS` and `LAND` in `scene.js`, and the towns are small models in `shores()`, laid out in plan and seen from thirty degrees above. Some details come from the time: Naumburg's cathedral lacks its south-west tower, which was finished in 1884, and St. Moritz still has the church beside its leaning tower. The summit of 1881 follows the outline of Piz da la Margna, with the stone near Surlej on the shore.
 
-Years in which a work of his appeared have a scene of their own, drawn in `works()` in `scene.js`. Tap one to read a line from the book. The lines are in `LINES` in `app.js`, from the old English translations on Project Gutenberg.
+In a year when a book of his appeared, tap him to read a line from it, and tap again for the next. The lines are in `LINES` in `app.js`, from the old English translations on Project Gutenberg.
 
 ## Files
 
