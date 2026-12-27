@@ -142,9 +142,10 @@ void main(){
  // the walker on his crag
  if(UP<.5){float s=FS;vec2 q=vec2((p.x-FXO*ASP-V*.02)/s+.5,(p.y+.5-FYO+.012*(1.-VEIL)+CY*.10-(Z-1.)*-.02)/s);
   float lift=smoothstep(.46,.72,q.y);
-  if(q.x>-.2&&q.x<1.2&&q.y<1.02){vec2 w=q;float coat=smoothstep(.555,.50,q.x)*0.+smoothstep(.505,.60,q.x)*smoothstep(.44,.50,q.y)*smoothstep(.72,.60,q.y);
+  if(q.x>.002&&q.x<.998&&q.y<.995){vec2 w=q;float coat=smoothstep(.555,.50,q.x)*0.+smoothstep(.505,.60,q.x)*smoothstep(.44,.50,q.y)*smoothstep(.72,.60,q.y);
    w.x+=coat*.0065*sin(T*3.1+q.y*46.)+coat*.004*sin(T*5.3+q.x*70.)-V*.010*coat;w.y+=coat*.0045*sin(T*2.7+q.x*52.);
-   vec4 t=texture(W,vec2(w.x,1.-w.y));
+   // the level is worked out here: left to the graphics chip, an iPhone picks a blurred copy along the picture's edge and draws a line
+   vec4 t=textureLod(W,vec2(w.x,1.-w.y),max(0.,log2(1400./(s*R.y))));
    if(t.a>.002){float l=t.r/max(t.a,.001);float fig=t.g/max(t.a,.001);float g=fb(q*vec2(26.,30.));
     vec3 r=mix(RK*.62,mix(LT,RK,.18),clamp(l*(.62+.7*g*(1.-fig)+.35*fig),0.,1.));r=mix(r,mix(RK*.42,LT,l*l*.95),fig);
     r=mix(r,FG,.35*smoothstep(.36,.0,q.y)*(1.-fig));col=mix(col,r,t.a);}}}
