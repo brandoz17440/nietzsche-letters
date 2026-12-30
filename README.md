@@ -40,6 +40,7 @@ In a year when a book of his appeared, the caption names it and the notebook beh
 | `app.js` | Views, reader, search, saved items |
 | `scene.js`, `ascent.js`, `beyond.js` | The painted mountains and what lies past the last summit |
 | `wind.js`, `piano.js` | Ambience |
+| `sfx.js` | Sound effects for moving about, off until switched on in Settings |
 | `data/channel.bin` | A private set of letters, encrypted (AES-256-GCM). The site opens it only with the owner’s key |
 
 ## The iPhone app

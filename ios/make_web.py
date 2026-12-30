@@ -19,7 +19,7 @@ shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/data')
 for d in ('fonts', 'img', 'piano'): shutil.copytree(f'{ROOT}/{d}', f'{OUT}/{d}')
 for f in os.listdir(f'{ROOT}/data'):
     if f.endswith('.json'): shutil.copy(f'{ROOT}/data/{f}', f'{OUT}/data/{f}')
-for f in ('scene.js', 'context.js', 'ascent.js', 'wind.js', 'piano.js', 'beyond.js', 'style.css'): shutil.copy(f'{ROOT}/{f}', f'{OUT}/{f}')
+for f in ('scene.js', 'context.js', 'ascent.js', 'wind.js', 'sfx.js', 'piano.js', 'beyond.js', 'style.css'): shutil.copy(f'{ROOT}/{f}', f'{OUT}/{f}')
 for f in ('native.js', 'app.css'): shutil.copy(f'{HERE}/web/{f}', f'{OUT}/{f}')
 
 # ---------- app.js ----------

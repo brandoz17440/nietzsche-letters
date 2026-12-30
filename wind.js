@@ -25,4 +25,4 @@ const Wind=(()=>{let ac=null,g=null,tm=0,on=false,vol=.4;
  // a browser lets a page make sound only after the reader has pressed something
  for(const e of['pointerup','keydown'])addEventListener(e,()=>{if(on&&(!ac||ac.state!=='running'))wake();});
  document.addEventListener('visibilitychange',()=>document.hidden?rest():ac&&wake());
- return{build,set(v){on=v;keep();v?wake():rest();},setVol(v){vol=Math.min(1,Math.max(.05,v));keep();if(on&&ac)g.out.gain.setTargetAtTime(level(),ac.currentTime,.1);},get on(){return on},get vol(){return vol},get state(){return ac?ac.state:'none'},get gain(){return g?g.out.gain.value:0}};})();
+ return{build,noise,set(v){on=v;keep();v?wake():rest();},setVol(v){vol=Math.min(1,Math.max(.05,v));keep();if(on&&ac)g.out.gain.setTargetAtTime(level(),ac.currentTime,.1);},get on(){return on},get vol(){return vol},get state(){return ac?ac.state:'none'},get gain(){return g?g.out.gain.value:0}};})();
